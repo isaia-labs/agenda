@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOCUS Agenda — Prise de rendez-vous en ligne</title>
+<meta name="description" content="Crée ton lien de prise de rendez-vous en 2 minutes. Définis tes disponibilités, connecte ton agenda, partage ton lien.">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IOCUS Agenda">
+<meta name="google-adsense-account" content="ca-pub-9087514039921489">
+
+<meta name="robots" id="robotsMeta" content="noindex,follow">
+<link rel="canonical" id="canonicalLink" href="https://iocus.fr/">
+<script>
+fetch('https://iocus.fr/track.php', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    site: location.hostname,
+    chemin: location.pathname
+  }),
+  keepalive: true
+}).catch(() => {});
+</script>
+<script>
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+
+  try {
+    if (localStorage.getItem('iocus_cookie_consent') === 'accepted') {
+      gtag('consent', 'update', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted'
+      });
+    }
+  } catch(e){}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9087514039921489"
+     crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --lime:#EAFF94; --ink:#0C0C0C; --bg:#F7F7F3; --surface:#FFFFFF; --soft:#F1F1EC;
+  --border:#E1E1DA; --muted:#8A8A85; --red:#E0453F; --red-bg:rgba(224,69,63,.08);
+  --green:#1E9E5A; --green-bg:rgba(30,158,90,.08); --font:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;}
+
+header{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:64px;border-bottom:1px solid var(--border);background:rgba(247,247,243,0.92);backdrop-filter:blur(20px);}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:4px;padding:8px;}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);}
+.logo-px{display:grid;grid-template-columns:repeat(4,6px);grid-template-rows:repeat(4,6px);gap:2px;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.logo-px span{background:var(--ink);display:block;border-radius:1px;animation:pblink 3s ease-in-out infinite;transition:background .25s ease;}
+.logo-px span:nth-child(3),.logo-px span:nth-child(6),.logo-px span:nth-child(11),.logo-px span:nth-child(14){background:transparent;}
+.logo-px span:nth-child(9){background:var(--ink);animation:none;}
+.logo-px span:nth-child(2){animation-delay:.2s;} .logo-px span:nth-child(5){animation-delay:.4s;}
+.logo:hover .logo-px{transform:rotate(-6deg) scale(1.08);}
+.logo:hover .logo-px span:not(:nth-child(3)):not(:nth-child(6)):not(:nth-child(11)):not(:nth-child(14)){background:var(--ink);}
+@keyframes pblink{0%,90%,100%{opacity:1;}95%{opacity:.15;}}
+.logo-txt{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:3px;text-transform:uppercase;}
+.logo-txt em{color:var(--muted);opacity:.7;font-style:normal;}
+
+nav{display:flex;gap:0;align-items:center;}
+nav button{font-family:var(--font);background:none;border:none;border-left:1px solid var(--border);color:var(--muted);padding:0 20px;height:64px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;transition:color .2s,background .2s;cursor:pointer;display:flex;align-items:center;gap:8px;}
+nav button:hover{color:var(--ink);background:rgba(12,12,12,0.03);}
+nav button.primary{color:var(--ink);background:var(--lime);border-left:none;}
+nav button.primary:hover{background:#dceb82;}
+nav button svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;}
+nav button.install-btn{color:var(--ink);}
+nav button.install-btn svg{stroke:var(--ink);}
+nav button.danger{color:var(--red);}
+nav button.danger:hover{background:rgba(200,60,60,.08);}
+
+.integrations{max-width:1100px;margin:0 auto;padding:10px 24px 90px;}
+.integrations-head{text-align:center;max-width:560px;margin:0 auto 40px;}
+.integrations-head h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;}
+.integrations-head p{color:var(--muted);font-size:13px;line-height:1.6;}
+.integrations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:800px){.integrations-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.integrations-grid{grid-template-columns:1fr;}}
+.integration-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .2s;}
+.integration-card:hover{border-color:var(--ink);transform:translateY(-2px);}
+.integration-card .cp-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;flex-shrink:0;box-shadow:0 1px 3px rgba(12,12,12,.1);border:1px solid var(--border);}
+.integration-card .cp-icon.google{background:#fff;color:#4285F4;}
+.integration-card .cp-icon.microsoft{background:#fff;color:#00A4EF;}
+.integration-card .cp-icon.apple{background:#fff;color:#111;}
+.integration-card .cp-icon.yahoo{background:#fff;color:#6001D2;}
+.integration-card .cp-icon.other{background:#fff;color:#8A8A85;}
+.integration-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.integration-desc{color:var(--muted);font-size:11.5px;line-height:1.5;}
+
+.crosspromo-banner{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px 20px;margin:0 auto 40px;max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+.crosspromo-banner-left{display:flex;align-items:center;gap:14px;}
+.crosspromo-banner-icon{width:40px;height:40px;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.crosspromo-banner-icon svg{width:20px;height:20px;stroke:var(--ink);}
+.crosspromo-banner-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.crosspromo-banner-title strong{color:var(--ink);}
+.crosspromo-banner-sub{color:var(--muted);font-size:12px;}
+.crosspromo-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;}
+.crosspromo-card-icon{width:36px;height:36px;border-radius:9px;background:var(--lime);display:flex;align-items:center;justify-content:center;}
+.crosspromo-card-icon svg{width:18px;height:18px;stroke:var(--ink);}
+.crosspromo-card-title{font-size:13px;font-weight:700;}
+.crosspromo-card-sub{color:var(--muted);font-size:12px;line-height:1.5;}
+.crosspromo-card a.btn-lime{align-self:flex-start;text-decoration:none;font-size:12px;padding:10px 16px;}
+
+.install-banner{display:none;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px 20px;margin:0 auto 40px;max-width:1100px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+.install-banner.show{display:flex;}
+.install-banner-left{display:flex;align-items:center;gap:14px;}
+.install-banner-icon{width:40px;height:40px;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.install-banner-icon svg{width:20px;height:20px;stroke:var(--ink);}
+.install-banner-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.install-banner-sub{color:var(--muted);font-size:12px;}
+.style-link{background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer;padding:0;margin-top:8px;display:inline-block;font-family:var(--font);}
+.style-link:hover{color:var(--ink);}
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+.style-card{border:1px solid var(--border);border-radius:12px;cursor:pointer;overflow:hidden;background:var(--surface);transition:border-color .2s;}
+.style-card:hover{border-color:var(--lime);}
+.style-card img{width:100%;display:block;}
+.style-card-label{padding:10px 12px;font-size:12px;font-weight:700;text-align:center;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.service-card{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:22px 14px;cursor:pointer;text-align:center;transition:border-color .2s;}
+.service-card:hover{border-color:var(--lime);}
+.service-card-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.service-card-desc{font-size:11px;color:var(--muted);}
+.install-modal-steps{text-align:left;margin-top:18px;}
+.install-modal-steps li{font-size:13px;color:var(--ink);margin-bottom:10px;line-height:1.5;padding-left:4px;}
+.install-modal-steps li strong{font-weight:700;}
+
+main{padding-top:64px;min-height:100vh;display:flex;flex-direction:column;}
+.section{display:none;flex:1;animation:fadein .4s ease both;}
+.section.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 24px;}
+.wrap-narrow{max-width:440px;margin:0 auto;padding:64px 24px;}
+
+h1.page-title{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;}
+.back-link{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:0;margin-bottom:20px;transition:color .2s;}
+.back-link:hover{color:var(--ink);}
+.contact-tiles{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.contact-tile{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s;}
+.contact-tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 20px rgba(12,12,12,.08);}
+.contact-tile-icon{width:48px;height:48px;flex-shrink:0;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.contact-tile-text{flex:1;min-width:0;}
+.contact-tile-title{font-size:15px;font-weight:700;margin-bottom:2px;}
+.contact-tile-sub{font-size:12px;color:var(--muted);}
+.contact-tile-arrow{font-size:18px;color:var(--muted);flex-shrink:0;transition:transform .2s;}
+.contact-tile:hover .contact-tile-arrow{transform:translateX(4px);color:var(--ink);}
+.contact-tile-btn{width:100%;font-family:var(--font);cursor:pointer;}
+.contact-form-toggle{margin-top:20px;text-align:center;}
+.contact-form{display:flex;flex-direction:column;margin-top:20px;}
+.contact-form .fld{margin-bottom:16px;}
+.contact-form textarea{resize:vertical;}
+p.page-sub{color:var(--muted);font-size:13px;margin-bottom:36px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+
+label.field-label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.days-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.onb-mode-opt{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;cursor:pointer;font-weight:600;font-size:13px;}
+.onb-mode-opt input{width:16px;height:16px;}
+.day-chip{position:relative;}
+.day-chip input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+.day-chip span{display:block;padding:10px 16px;border:1px solid var(--border);border-radius:10px;font-size:12px;font-weight:600;color:var(--muted);transition:all .2s;background:var(--soft);}
+.day-chip input:checked + span{background:var(--lime);color:var(--ink);border-color:var(--lime);}
+.day-chip:hover span{border-color:var(--ink);}
+
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+.row-1{margin-bottom:24px;}
+
+input[type=time],input[type=date],select,input[type=text],input[type=email],input[type=password],textarea{
+  width:100%;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--ink);font-family:var(--font);font-size:14px;transition:border-color .2s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--surface);}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C0C0C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:36px;}
+
+.btn-lime{background:var(--lime);color:var(--ink);border:none;border-radius:10px;padding:14px 28px;font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-lime:hover{background:#dceb82;transform:translateY(-1px);}
+.btn-lime:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-lime.full{width:100%;}
+.btn-ghost{background:none;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:14px 28px;font-family:var(--font);font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink);}
+.btn-ghost.full{width:100%;}
+.btn-danger{background:none;color:var(--red);border:1px solid rgba(224,69,63,.3);border-radius:8px;padding:8px 14px;font-family:var(--font);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-danger:hover{background:var(--red-bg);}
+
+.msg{font-size:12px;margin-top:12px;min-height:16px;}
+.msg.error{color:var(--red);}
+.msg.ok{color:var(--green);}
+
+.hero{text-align:center;padding:110px 24px 70px;position:relative;}
+.hero-eyebrow{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);border:1px solid var(--border);padding:6px 16px;border-radius:100px;margin-bottom:24px;background:var(--lime);}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;max-width:780px;margin:0 auto 20px;}
+.hero h1 span{background:linear-gradient(180deg,transparent 60%, var(--lime) 60%);}
+.hero p{color:var(--muted);font-size:16px;max-width:520px;margin:0 auto 36px;line-height:1.6;}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+.features{max-width:1100px;margin:0 auto;padding:20px 24px 100px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:800px){.features{grid-template-columns:1fr;}}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:border-color .2s;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+.feature-card:hover{border-color:var(--ink);}
+.feature-num{font-size:11px;color:var(--ink);font-weight:800;letter-spacing:2px;margin-bottom:14px;opacity:.5;}
+.feature-card h3{font-size:16px;font-weight:700;margin-bottom:10px;}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.7;}
+
+.strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:56px 24px;text-align:center;background:var(--soft);}
+.strip h2{font-size:22px;font-weight:800;margin-bottom:12px;}
+.strip p{color:var(--muted);font-size:13px;margin-bottom:26px;}
+
+.editorial{max-width:1100px;margin:0 auto;padding:10px 24px 90px;}
+.editorial-head{max-width:680px;margin:0 auto 40px;text-align:center;}
+.editorial-head h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;}
+.editorial-head p{color:var(--muted);font-size:13.5px;line-height:1.7;}
+.editorial-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+@media(max-width:760px){.editorial-grid{grid-template-columns:1fr;}}
+.editorial-block h3{font-size:15px;font-weight:700;margin-bottom:8px;}
+.editorial-block p{color:var(--muted);font-size:13px;line-height:1.7;}
+.editorial-block p+p{margin-top:10px;}
+
+.usecases-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:820px){.usecases-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.usecases-grid{grid-template-columns:1fr;}}
+.usecase-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.usecase-card .uc-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink);background:var(--lime);padding:3px 8px;border-radius:6px;margin-bottom:10px;}
+.usecase-card p{color:var(--muted);font-size:12.5px;line-height:1.6;}
+
+.faq-list{max-width:820px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{width:100%;text-align:left;background:none;border:none;font-family:var(--font);font-size:14px;font-weight:700;color:var(--ink);padding:20px 4px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;}
+.faq-q svg{width:16px;height:16px;stroke:var(--muted);flex-shrink:0;transition:transform .2s;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.faq-item.open .faq-a{max-height:400px;}
+.faq-a p{color:var(--muted);font-size:13px;line-height:1.7;padding:0 4px 20px;}
+
+.auth-toggle{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:28px;}
+.auth-toggle button{flex:1;background:var(--soft);border:none;color:var(--muted);padding:12px;font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.auth-toggle button.active{background:var(--lime);color:var(--ink);}
+.auth-form .fld{margin-bottom:16px;}
+.auth-form label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-weight:700;}
+
+.dash-tabs{display:flex;gap:8px;margin-bottom:32px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.dash-tabs::-webkit-scrollbar{display:none;}
+.dash-tabs button{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:12px 20px;font-family:var(--font);font-weight:700;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:10px;white-space:nowrap;flex-shrink:0;transition:border-color .2s,background .2s,color .2s;}
+.dash-tabs button:hover:not(.active){border-color:var(--ink);color:var(--ink);}
+.dash-tabs button.active{color:var(--ink);border-color:var(--ink);background:var(--lime);}
+.dash-pane{display:none;}
+.dash-pane.active{display:block;}
+
+.calendar-connect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+@media(max-width:600px){.calendar-connect{grid-template-columns:1fr;}}
+.cal-provider{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;transition:border-color .2s;}
+.cal-provider.connected{border-color:var(--green);}
+.cp-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 auto;}
+.cp-left>div:last-child{min-width:0;overflow:hidden;}
+.cp-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;box-shadow:0 1px 3px rgba(12,12,12,.08);}
+.cp-icon.google{background:#fff;color:#4285F4;}
+.cp-icon.microsoft{background:#fff;color:#00A4EF;}
+.cp-name{font-size:13px;font-weight:700;}
+.cp-status{font-size:11px;color:var(--muted);overflow-wrap:anywhere;word-break:break-word;}
+.cal-provider.connected .cp-status{color:var(--green);}
+.cp-toggle-btn{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.cal-provider.connected .cp-toggle-btn{color:var(--red);border-color:rgba(224,69,63,.3);}
+.cal-note{font-size:11px;color:var(--muted);line-height:1.6;background:var(--soft);border:1px dashed var(--border);border-radius:10px;padding:14px 16px;margin-bottom:28px;}
+
+.link-box{margin-top:8px;padding:18px 20px;border:1px solid var(--border);background:var(--soft);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.link-box code{color:var(--ink);font-weight:600;font-size:13px;word-break:break-all;}
+.copy-btn{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:11px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-weight:700;}
+.copy-btn:hover{border-color:var(--ink);}
+
+.appt-list{display:flex;flex-direction:column;gap:12px;}
+.appt-item{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.appt-info b{font-size:13px;}
+.appt-meta{font-size:11px;color:var(--muted);margin-top:4px;}
+.appt-badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:100px;}
+.appt-badge.confirmed{background:var(--green-bg);color:var(--green);border:1px solid rgba(30,158,90,.3);}
+.appt-badge.cancelled_by_client,.appt-badge.cancelled_by_creator{background:var(--red-bg);color:var(--red);border:1px solid rgba(224,69,63,.25);}
+.empty-hint{color:var(--muted);font-size:12px;text-align:center;padding:40px 10px;}
+
+.acc-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+.acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;padding:18px 20px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);font-family:var(--font);}
+.acc-chevron{color:var(--muted);font-size:12px;}
+.acc-body{padding:0 20px 20px;border-top:1px solid var(--border);}
+.acc-slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+@media(max-width:480px){.acc-slot-grid{grid-template-columns:repeat(2,1fr);}}
+.acc-more-btn{display:block;width:100%;text-align:center;background:none;border:none;color:var(--ink);font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:16px 0 2px;cursor:pointer;text-decoration:underline;font-family:var(--font);}
+.slot-btn{background:var(--soft);border:1px solid var(--border);color:var(--ink);padding:12px 10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;}
+.slot-btn:hover{border-color:var(--ink);background:#fbfde9;}
+.slot-btn.selected{background:var(--lime);color:var(--ink);border-color:var(--ink);}
+
+.cal-picker-grid{display:grid;grid-template-columns:280px 1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+@media(max-width:760px){.cal-picker-grid{grid-template-columns:1fr;}}
+.cal-info-panel{padding:28px 26px;border-right:1px solid var(--border);}
+@media(max-width:760px){.cal-info-panel{border-right:none;border-bottom:1px solid var(--border);}}
+.cal-info-name{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.cal-info-title{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-bottom:18px;}
+.cal-info-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;}
+.cal-info-row svg{flex-shrink:0;opacity:.6;}
+.cal-body-panel{padding:26px 28px;}
+.cal-body-grid{display:grid;grid-template-columns:1fr;gap:0;}
+.cal-body-grid.has-slots{display:grid;grid-template-columns:1fr 260px;gap:24px;}
+@media(max-width:760px){.cal-body-grid.has-slots{grid-template-columns:1fr;}}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.cal-nav b{font-size:14px;font-weight:800;text-transform:capitalize;}
+.cal-nav-btn{background:none;border:1px solid var(--border);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--ink);font-size:14px;transition:border-color .2s,opacity .2s;}
+.cal-nav-btn:hover{border-color:var(--ink);}
+.cal-nav-btn:disabled{opacity:.3;cursor:default;pointer-events:none;}
+.cal-dow-row{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px;}
+.cal-dow-row span{text-align:center;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
+.cal-days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day-btn{aspect-ratio:1;border:none;background:none;border-radius:50%;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;position:relative;}
+.cal-day-btn:hover{background:var(--soft);}
+.cal-day-btn.disabled{color:var(--border);cursor:default;pointer-events:none;}
+.cal-day-btn.selected{background:var(--lime);color:var(--ink);font-weight:800;}
+.cal-day-btn.today:not(.selected){box-shadow:inset 0 0 0 1.5px var(--ink);}
+.cal-day-btn::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:0;}
+.cal-day-btn.has-slots:not(.disabled)::after{opacity:.5;}
+.cal-tz-note{margin-top:18px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.cal-slots-col{border-left:1px solid var(--border);padding-left:24px;max-height:460px;overflow-y:auto;animation:slotsIn .25s ease;}
+@keyframes slotsIn{from{opacity:0;transform:translateX(6px);}to{opacity:1;transform:translateX(0);}}
+@media(max-width:760px){.cal-slots-col{border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:20px;margin-top:20px;max-height:none;}}
+.cal-slots-date{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
+.cal-slots-count{font-size:11px;color:var(--muted);margin-bottom:14px;}
+.cal-slots-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.slot-btn{background:var(--soft);border:1px solid var(--border);color:var(--ink);padding:13px 8px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;transition:border-color .15s,background .15s,transform .1s;}
+.slot-btn:hover{border-color:var(--ink);background:#fbfde9;}
+.slot-btn:active{transform:scale(.96);}
+.slot-btn.selected{background:var(--lime);color:var(--ink);border-color:var(--ink);}
+.slots-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;padding:30px 10px;}
+
+.appt-layout{display:grid;grid-template-columns:340px 1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;min-height:480px;box-shadow:0 1px 2px rgba(12,12,12,.03);}
+@media(max-width:820px){.appt-layout{grid-template-columns:1fr;}}
+.appt-list-pane{border-right:1px solid var(--border);max-height:640px;overflow-y:auto;}
+@media(max-width:820px){.appt-list-pane{border-right:none;border-bottom:1px solid var(--border);max-height:340px;}}
+.appt-group-label{padding:14px 20px 8px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.appt-group-label em{font-style:normal;color:var(--ink);background:var(--lime);padding:2px 8px;border-radius:100px;margin-left:8px;font-size:10px;}
+.appt-list-item{width:100%;text-align:left;background:none;border:none;border-left:3px solid transparent;padding:12px 20px;cursor:pointer;font-family:var(--font);display:block;}
+.appt-list-item:hover{background:var(--soft);}
+.appt-list-item.active{background:var(--soft);border-left-color:var(--lime);}
+.appt-list-item .ai-time{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px;}
+.appt-list-item .ai-title{font-size:13px;font-weight:700;}
+.appt-list-item .ai-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.appt-detail-pane{padding:28px 30px;overflow-y:auto;max-height:640px;}
+.appt-detail-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:400px;color:var(--muted);font-size:13px;}
+.appt-d-eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.appt-d-title{font-size:19px;font-weight:800;margin-bottom:4px;}
+.appt-d-when{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.appt-d-actions{display:flex;gap:10px;margin-bottom:26px;}
+.appt-d-section{border-top:1px solid var(--border);padding-top:16px;margin-top:16px;}
+.appt-d-section h4{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.appt-d-guest{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-bottom:6px;}
+.appt-d-avatar{width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.appt-d-line{font-size:12px;color:var(--muted);margin-left:38px;margin-bottom:2px;}
+.appt-d-timeline-item{font-size:12px;color:var(--ink);margin-bottom:10px;padding-left:16px;border-left:2px solid var(--border);}
+.appt-d-timeline-item small{display:block;color:var(--muted);font-size:11px;margin-top:1px;}
+
+.evt-type-card{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;position:relative;overflow:hidden;}
+.evt-type-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lime);}
+.evt-type-main{flex:1;padding-left:8px;}
+.evt-type-title{font-size:14px;font-weight:700;margin-bottom:4px;}
+.evt-type-meta{font-size:12px;color:var(--muted);}
+.evt-type-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+.ov-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px;flex-wrap:wrap;}
+.ov-greeting{font-size:21px;font-weight:800;letter-spacing:-.4px;}
+.ov-date{font-size:12px;color:var(--muted);margin-top:5px;text-transform:capitalize;}
+.ov-quick-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.ov-qa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--ink);font-family:var(--font);font-weight:700;font-size:12px;padding:11px 18px;border-radius:100px;cursor:pointer;transition:border-color .2s,background .2s;white-space:nowrap;}
+.ov-qa-btn svg{width:15px;height:15px;stroke:var(--ink);flex-shrink:0;}
+.ov-qa-btn:hover{border-color:var(--ink);background:var(--soft);}
+.ov-qa-btn.primary{background:var(--lime);border-color:var(--ink);}
+.ov-qa-btn.primary:hover{background:#dceb82;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+@media(max-width:700px){.stat-grid{grid-template-columns:1fr;}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.stat-card .stat-icon{width:34px;height:34px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.stat-card .stat-icon svg{width:17px;height:17px;stroke:var(--ink);}
+.stat-card .stat-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px;}
+.stat-card .stat-value{font-size:24px;font-weight:800;}
+.stat-card .stat-value small{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-top:4px;}
+
+.ov-columns{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start;}
+@media(max-width:820px){.ov-columns{grid-template-columns:1fr;}}
+.ov-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.ov-link-btn{background:none;border:none;color:var(--ink);font-family:var(--font);font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;text-decoration:underline;padding:0;}
+.ov-link-btn:hover{color:var(--muted);}
+
+.next-appt-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.ov-appt-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--border);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left;font-family:var(--font);}
+.ov-appt-row:last-of-type{border-bottom:none;}
+.ov-appt-row:hover{background:var(--soft);}
+.ov-appt-avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+.ov-appt-info{flex:1;min-width:0;}
+.ov-appt-name{font-size:13px;font-weight:700;}
+.ov-appt-when{font-size:11px;color:var(--muted);margin-top:2px;}
+.ov-appt-chip{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 9px;border-radius:100px;background:var(--green-bg);color:var(--green);border:1px solid rgba(30,158,90,.3);white-space:nowrap;flex-shrink:0;}
+
+.ov-link-card .field-label{margin-bottom:12px;}
+.ov-link-hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:12px;}
+.ov-empty{text-align:center;padding:34px 10px;}
+.ov-empty svg{width:30px;height:30px;stroke:var(--muted);margin-bottom:12px;}
+.ov-empty p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:4px;}
+.booker-name{font-size:13px;color:var(--muted);margin-bottom:8px;}
+.booker-name b{color:var(--ink);}
+
+.cookie-banner{display:none;position:fixed;left:0;right:0;bottom:0;z-index:3000;background:var(--ink);color:#fff;padding:26px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.25);}
+.cookie-banner.show{display:block;animation:fadein .3s ease both;}
+.cookie-banner-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.cookie-banner-text{flex:1;min-width:260px;}
+.cookie-banner-text b{font-size:16px;display:block;margin-bottom:6px;}
+.cookie-banner-text p{font-size:13px;line-height:1.6;color:#D8D8D0;margin:0;}
+.cookie-banner-text a{color:var(--lime);text-decoration:underline;}
+.cookie-accept-btn{flex-shrink:0;font-size:14px;padding:16px 36px;}
+.cookie-btn-group{display:flex;gap:10px;flex-shrink:0;}
+.cookie-refuse-btn{font-size:14px;padding:16px 30px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;}
+.cookie-refuse-btn:hover{border-color:#fff;}
+@media(max-width:640px){.cookie-banner-in{flex-direction:column;align-items:stretch;}.cookie-btn-group{flex-direction:column;}.cookie-accept-btn{width:100%;}}
+
+.overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(12,12,12,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+.overlay.show{display:flex;animation:fadein .2s ease both;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(12,12,12,.15);}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
+.modal-hd-title{font-size:14px;font-weight:700;letter-spacing:.5px;}
+.modal-close{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;}
+.modal-close:hover{color:var(--ink);}
+.modal-body{padding:24px;}
+.modal-body label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-weight:700;}
+.modal-body .fld{margin-bottom:16px;}
+.modal-foot{display:flex;gap:10px;padding:20px 24px;border-top:1px solid var(--border);justify-content:flex-end;}
+.success-box{text-align:center;padding:12px;}
+.success-icon{width:56px;height:56px;border-radius:50%;background:var(--green-bg);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:26px;color:var(--green);}
+.success-box.err .success-icon{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+.success-box h3{font-size:16px;margin-bottom:8px;}
+.success-box p{color:var(--muted);font-size:12px;line-height:1.7;}
+
+.settings-overlay{justify-content:flex-end;padding:0;background:rgba(12,12,12,.45);}
+.settings-panel{background:var(--surface);width:min(420px,100vw);height:100%;overflow-y:auto;box-shadow:-20px 0 60px rgba(12,12,12,.18);transform:translateX(24px);animation:settings-in .25s ease both;}
+@keyframes settings-in{from{transform:translateX(40px);opacity:.6;}to{transform:translateX(0);opacity:1;}}
+.settings-hd{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--border);z-index:2;}
+.settings-hd-title{font-size:17px;font-weight:800;letter-spacing:-.3px;}
+.settings-body{padding:8px 12px 32px;}
+.settings-group{padding:18px 12px 6px;}
+.settings-group + .settings-group{border-top:1px solid var(--border);}
+.settings-group-label{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);padding:0 8px;margin-bottom:6px;}
+.settings-row{width:100%;display:flex;align-items:center;gap:16px;background:none;border:none;padding:13px 8px;border-radius:10px;cursor:pointer;font-family:var(--font);font-size:14.5px;font-weight:600;color:var(--ink);text-align:left;transition:background .15s;}
+.settings-row:hover{background:var(--soft);}
+.settings-row svg{width:21px;height:21px;flex-shrink:0;stroke:var(--ink);stroke-width:1.7;}
+.settings-row.danger{color:var(--red);}
+.settings-row.danger svg{stroke:var(--red);}
+.settings-row-badge{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green);background:var(--green-bg);border:1px solid rgba(30,158,90,.25);padding:3px 9px;border-radius:100px;}
+.settings-profile-block{padding:8px 20px 20px;border-bottom:1px solid var(--border);margin-bottom:6px;display:flex;align-items:center;gap:14px;}
+.settings-avatar{width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;}
+.settings-profile-name{font-size:14px;font-weight:700;}
+.settings-profile-email{font-size:12px;color:var(--muted);}
+@media(max-width:640px){.settings-panel{width:100vw;}}
+
+.cancel-box{text-align:center;}
+.cancel-box p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:24px;}
+
+.traffictrade-ad{position:relative;z-index:1;display:flex;justify-content:center;padding:24px 20px;overflow:hidden;}
+.traffictrade-ad>div{max-width:100%;}
+footer{background:var(--soft);border-top:1px solid var(--border);padding:40px 40px 110px;}
+.footer-in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;}
+.footer-logo{display:flex;align-items:center;gap:10px;}
+.footer-logo-px{display:grid;grid-template-columns:repeat(4,5px);grid-template-rows:repeat(4,5px);gap:1.5px;}
+.footer-logo-px span{background:var(--lime);display:block;border-radius:1px;}
+.footer-logo-px span:nth-child(3),.footer-logo-px span:nth-child(6),.footer-logo-px span:nth-child(11),.footer-logo-px span:nth-child(14){background:transparent;}
+.footer-logo-px span:nth-child(9){background:var(--ink);}
+.footer-logo span:first-child{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:3px;text-transform:uppercase;}
+.footer-logo span:last-child{color:var(--muted);font-size:12px;letter-spacing:.5px;}
+.footer-social{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.footer-social a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:.5px;transition:color .2s;}
+.footer-social a:hover{color:var(--ink);}
+.footer-copy{font-size:10px;color:#B8B8B0;letter-spacing:1.5px;text-transform:uppercase;}
+.footer-legal{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.footer-legal a{color:var(--muted);font-size:11px;text-decoration:none;}
+.footer-legal a:hover{color:var(--ink);text-decoration:underline;}
+.legal-page{max-width:720px;margin:0 auto;padding:64px 24px;}
+.legal-page h1{font-size:22px;font-weight:800;margin-bottom:6px;}
+.legal-page .legal-updated{font-size:11px;color:var(--muted);margin-bottom:28px;}
+.legal-page h2{font-size:14px;font-weight:800;margin:26px 0 8px;}
+.legal-page p, .legal-page li{font-size:13px;line-height:1.7;color:var(--ink);}
+.legal-page ul{padding-left:18px;margin:8px 0;}
+.legal-page a{color:var(--ink);}
+.legal-back{display:inline-block;margin-bottom:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:none;}
+.legal-back:hover{color:var(--ink);}
+
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(12,12,12,.12);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.center-loading{display:flex;align-items:center;justify-content:center;padding:80px 20px;}
+
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+
+@media(max-width:640px){
+  header{padding:0 16px;} .logo-txt{font-size:15px;}
+  .nav-toggle{display:flex;}
+  nav#navBar{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg);border-bottom:1px solid var(--border);padding:8px 16px 16px;
+    max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .2s ease,opacity .15s ease;}
+  nav#navBar.open{max-height:420px;opacity:1;pointer-events:auto;}
+  nav#navBar button{width:100%;text-align:left;padding:14px 4px;font-size:12px;border-bottom:1px solid var(--border);}
+  nav#navBar button:last-child{border-bottom:none;}
+  .dash-tabs{margin:0 0 28px;padding:0;display:grid;grid-template-columns:1fr 1fr;overflow-x:visible;}
+  .dash-tabs button{padding:10px 8px;font-size:10.5px;white-space:normal;text-align:center;}
+  .wrap{padding:32px 16px;} .row-2{grid-template-columns:1fr;} .hero{padding:90px 16px 50px;}
+  .ov-hero{align-items:stretch;}
+  .ov-quick-actions{width:100%;}
+  .ov-qa-btn{flex:1;justify-content:center;}
+}
+#ctx2fa{position:fixed;inset:0;z-index:200000;background:#0C0C0C;display:flex;overflow:auto;padding:20px;}
+#ctx2fa .c2-card{margin:auto;width:100%;max-width:400px;background:var(--surface,#fff);color:var(--ink,#14140D);border-radius:24px;padding:30px 24px;}
+#ctx2fa h3{margin:0 0 8px;font-size:20px;}
+#ctx2fa .c2-lead{margin:0 0 16px;font-size:13.5px;line-height:1.5;opacity:.75;}
+#ctx2fa .c2-err{margin:0 0 12px;font-size:13px;color:#C0392B;}
+#ctx2fa .c2-err:empty{display:none;}
+#ctx2fa .c2-code{width:100%;box-sizing:border-box;text-align:center;font-size:26px;letter-spacing:8px;padding:12px;border:1px solid var(--border,#ccc);border-radius:12px;background:var(--bg,#fff);color:inherit;margin-bottom:10px;}
+#ctx2fa .btn-lime{width:100%;}
+#ctx2fa .c2-alt{display:block;width:100%;margin-top:10px;padding:11px;border:1px solid var(--border,#ccc);border-radius:9999px;background:transparent;color:inherit;font:inherit;font-size:13.5px;cursor:pointer;}
+#ctx2fa .c2-link{display:block;margin:16px auto 0;border:0;background:none;color:inherit;opacity:.65;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;}
+#authPhone,#profilPhone,#profilPhoneCode{width:100%;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--ink);font-family:var(--font);font-size:14px;}
+.phone-hint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:6px;}
+.phone-link{background:none;border:none;color:var(--ink);font-family:var(--font);font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;margin:8px 14px 0 0;padding:0;}
+.phone-link[hidden]{display:none;}
+#overlayProfil .modal-box{max-height:92vh;overflow-y:auto;}
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:46px;}
+.pw-toggle{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;border-radius:8px;}
+.pw-toggle:hover{color:var(--ink);}
+.pw-toggle svg{width:20px;height:20px;}
+</style>
+<style id="modern-theme">
+
+:root{--bg:#F6F6F1;--soft:#F0F0EA;--border:#E5E5DD;--muted:#6F6F69;--display:'Bricolage Grotesque','Inter',sans-serif;--shadow:0 1px 2px rgba(12,12,12,.04),0 8px 24px -12px rgba(12,12,12,.10);--shadow-up:0 2px 4px rgba(12,12,12,.04),0 18px 40px -16px rgba(12,12,12,.18);}
+body::after{display:none;}
+h1.page-title,.hero h1,.integrations-head h2,.editorial-head h2,.strip h2,.ov-greeting,.stat-value,.cal-info-title,.appt-d-title,.settings-hd-title{font-family:var(--display);letter-spacing:-.025em;}
+
+header{top:10px;left:12px;right:12px;max-width:1180px;margin:0 auto;height:60px;padding:0 10px 0 20px;border:1px solid var(--border);border-radius:100px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);}
+.logo-px{grid-template-columns:repeat(4,5px);grid-template-rows:repeat(4,5px);}
+.logo-txt{font-size:17px;letter-spacing:2px;}
+nav{gap:4px;}
+nav button{height:42px;border:0;border-radius:100px;padding:0 16px;font-size:13px;letter-spacing:0;text-transform:none;}
+nav button:hover{background:var(--soft);}
+nav button.primary{background:var(--lime);}
+main{padding-top:80px;}
+
+.btn-lime,.btn-ghost,.btn-danger,.copy-btn,.cp-toggle-btn{border-radius:100px;text-transform:none;letter-spacing:0;}
+.btn-lime,.btn-ghost{font-size:14px;padding:14px 26px;}
+.btn-lime:hover{box-shadow:0 10px 24px -10px rgba(150,180,30,.65);}
+.btn-lime:disabled{box-shadow:none;}
+.btn-ghost{background:var(--surface);color:var(--ink);}
+.copy-btn,.cp-toggle-btn,.btn-danger{font-size:12px;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+
+.hero{padding:96px 24px 72px;isolation:isolate;}
+.hero::before{content:'';position:absolute;inset:-80px 0 0;z-index:-1;background:radial-gradient(ellipse 55% 55% at 50% 32%,rgba(234,255,148,.85),transparent 72%),radial-gradient(rgba(12,12,12,.11) 1px,transparent 1.4px);background-size:100% 100%,22px 22px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);}
+.hero-eyebrow{background:var(--surface);letter-spacing:.4px;text-transform:none;font-size:12.5px;font-weight:600;padding:8px 16px;box-shadow:var(--shadow);}
+.hero h1{font-size:clamp(40px,8vw,76px);line-height:.98;max-width:860px;margin-bottom:24px;}
+.hero p{font-size:17px;max-width:580px;}
+.integrations-head h2,.editorial-head h2{font-size:clamp(26px,4vw,38px);line-height:1.1;}
+.integrations-head p,.editorial-head p{font-size:15px;}
+
+.card,.feature-card,.integration-card,.usecase-card,.stat-card,.next-appt-card,.crosspromo-card,.crosspromo-banner,.install-banner,.evt-type-card,.cal-picker-grid,.appt-layout,.acc-item,.contact-tile{border-radius:22px;box-shadow:var(--shadow);}
+.feature-card,.integration-card,.usecase-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
+.feature-card:hover,.integration-card:hover,.usecase-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-up);border-color:#CFCFC5;}
+.feature-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--lime);opacity:1;letter-spacing:0;font-size:13px;}
+.feature-card h3{font-size:18px;}
+.feature-card p,.editorial-block p,.faq-a p{font-size:14px;}
+.crosspromo-banner,.install-banner{width:calc(100% - 48px);}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:10px;padding:0 16px;}
+.faq-q{font-size:15px;}
+.strip{margin:0 16px 48px;border:0;border-radius:28px;background:var(--ink);color:#fff;padding:64px 24px;}
+.strip h2{font-size:clamp(24px,4vw,36px);}
+.strip p{color:#BDBDB5;font-size:15px;}
+
+input[type=time],input[type=date],select,input[type=text],input[type=email],input[type=password],textarea,#authPhone,#profilPhone,#profilPhoneCode{border-radius:14px;}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(214,240,90,.45);}
+label.field-label,.auth-form label,.modal-body label{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);}
+.day-chip span,.slot-btn{border-radius:100px;}
+.auth-toggle{border-radius:100px;padding:4px;background:var(--soft);}
+.auth-toggle button{border-radius:100px;text-transform:none;letter-spacing:0;font-size:13px;}
+.auth-toggle button.active{box-shadow:var(--shadow);}
+
+h1.page-title{font-size:clamp(28px,5vw,38px);}
+.dash-tabs{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:5px;gap:4px;width:fit-content;max-width:100%;}
+.dash-tabs button,.dash-tabs button.active{border:0;border-radius:100px;text-transform:none;letter-spacing:0;font-size:13px;padding:11px 20px;}
+.dash-tabs button.active{background:var(--ink);color:#fff;}
+.stat-card .stat-icon{background:var(--lime);border-radius:12px;}
+.stat-card .stat-value{font-size:36px;}
+.stat-card .stat-label,.appt-group-label{text-transform:none;letter-spacing:0;font-size:13px;}
+.ov-link-btn,.acc-more-btn{text-transform:none;letter-spacing:0;font-size:13px;}
+
+.modal-box{border-radius:24px;box-shadow:0 30px 70px -20px rgba(12,12,12,.35);}
+.settings-panel{border-radius:24px 0 0 24px;}
+footer{background:var(--surface);}
+
+@media(max-width:640px){
+  header{padding:0 8px 0 16px;top:8px;left:8px;right:8px;}
+  .logo-txt{font-size:14px;}
+  nav#navBar{top:76px;left:8px;right:8px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:var(--shadow-up);padding:8px;visibility:hidden;}
+  nav#navBar.open{visibility:visible;}
+  nav#navBar button{height:auto;border:0;border-radius:14px;padding:14px;font-size:14px;}
+  .hero{padding:56px 18px 48px;}
+  .hero p{font-size:15.5px;}
+  .hero-cta{flex-direction:column;max-width:340px;margin:0 auto;}
+  .dash-tabs{width:100%;border-radius:22px;}
+  .dash-tabs button,.dash-tabs button.active{font-size:12.5px;padding:11px 6px;}
+  .modal-foot{flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" onclick="goHome();return false;">
+    <div class="logo-px"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="logo-txt">IOCUS <em>Agenda</em></span>
+  </a>
+  <nav id="navBar"></nav>
+  <button class="nav-toggle" id="navToggle" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <section id="s-landing" class="section">
+    <div class="hero">
+      <span class="hero-eyebrow">Nouveau · Prise de rendez-vous en ligne</span>
+      <h1>Ton agenda, <span>réservable en un lien.</span></h1>
+      <p>IOCUS Agenda te permet de créer une page de réservation en ligne : tu définis quand tu es disponible, tu partages un lien, et tes clients ou patients choisissent un créneau eux-mêmes — sans appel, sans échange d'emails. Le rendez-vous se synchronise directement avec ton calendrier habituel.</p>
+      <div class="hero-cta">
+        <button class="btn-lime" onclick="showAuth('signup')">Créer mon compte gratuitement →</button>
+        <button class="btn-ghost" onclick="showAuth('login')">J'ai déjà un compte</button>
+      </div>
+    </div>
+
+    <div id="installBanner" class="install-banner">
+      <div class="install-banner-left">
+        <div class="install-banner-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        </div>
+        <div>
+          <div class="install-banner-title">Installe l'app IOCUS sur ton appareil</div>
+          <div class="install-banner-sub">Accède-y comme une vraie application, en un tap depuis ton écran d'accueil.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-lime" id="installBannerBtn" onclick="triggerInstall()">Télécharger l'application</button>
+        <button class="btn-ghost" onclick="dismissInstallBanner()" style="padding:14px 16px;" aria-label="Fermer">✕</button>
+      </div>
+    </div>
+
+    <div class="crosspromo-banner">
+      <div class="crosspromo-banner-left">
+        <div class="crosspromo-banner-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <div>
+          <div class="crosspromo-banner-title">Besoin d'un site web pour ton activité ?</div>
+          <div class="crosspromo-banner-sub">Avec <strong>IOCUS Builder</strong> (dev.iocus.fr), publie gratuitement ton site en moins de 24h.</div>
+        </div>
+      </div>
+      <a class="btn-lime" href="https://dev.iocus.fr" target="_blank" rel="noopener" style="text-decoration:none;">Publier mon site gratuitement →</a>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>Connecte ton agenda</h3>
+        <p>Relie Google Agenda ou Microsoft Outlook pour que tes créneaux existants restent toujours à jour.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>Définis tes horaires</h3>
+        <p>Choisis tes jours travaillés, ta plage horaire et la durée de tes rendez-vous. Tout est calculé automatiquement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>Partage ton lien</h3>
+        <p>Un lien unique à envoyer par mail, SMS ou à mettre sur ton site. Ton client choisit son créneau, c'est réservé.</p>
+      </div>
+    </div>
+
+    <div class="integrations">
+      <div class="integrations-head">
+        <h2>Compatible avec les calendriers que tu utilises déjà</h2>
+        <p>Connecte ton agenda en un clic : tes rendez-vous existants sont pris en compte, et chaque nouvelle réservation s'ajoute automatiquement des deux côtés.</p>
+      </div>
+      <div class="integrations-grid">
+        <div class="integration-card">
+          <div class="cp-icon google"><svg viewBox="0 0 48 48" width="26" height="26"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg></div>
+          <div>
+            <div class="integration-name">Google Agenda</div>
+            <div class="integration-desc">Connexion directe, synchronisation à double sens.</div>
+          </div>
+        </div>
+        <div class="integration-card">
+          <div class="cp-icon microsoft"><svg viewBox="0 0 23 23" width="24" height="24"><rect x="1" y="1" width="10" height="10" fill="#F35325"/><rect x="12" y="1" width="10" height="10" fill="#81BC06"/><rect x="1" y="12" width="10" height="10" fill="#05A6F0"/><rect x="12" y="12" width="10" height="10" fill="#FFBA08"/></svg></div>
+          <div>
+            <div class="integration-name">Microsoft Outlook</div>
+            <div class="integration-desc">Connexion directe, synchronisation à double sens.</div>
+          </div>
+        </div>
+        <div class="integration-card">
+          <div class="cp-icon apple"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M16.87 12.62c-.03-2.6 2.13-3.85 2.23-3.91-1.22-1.78-3.11-2.02-3.78-2.05-1.61-.16-3.14.95-3.96.95-.82 0-2.08-.93-3.42-.9-1.76.03-3.38 1.02-4.28 2.6-1.83 3.16-.47 7.84 1.31 10.4.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.84 3.39-.84 1.58 0 2.03.84 3.41.81 1.41-.02 2.3-1.27 3.16-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.74-4.21zM14.34 4.98c.72-.88 1.21-2.09 1.08-3.3-1.04.04-2.31.7-3.06 1.56-.67.77-1.26 2-1.1 3.18 1.16.09 2.35-.58 3.08-1.44z"/></svg></div>
+          <div>
+            <div class="integration-name">Apple Calendrier</div>
+            <div class="integration-desc">Via CalDAV, synchronisation à double sens.</div>
+          </div>
+        </div>
+        <div class="integration-card">
+          <div class="cp-icon yahoo"><svg viewBox="0 0 24 24" width="22" height="22" fill="#6001D2"><path d="M12.87 13.4L18 3h3l-6.2 12.1v5.9h-3.06v-5.9L5.5 3h3.16l4.21 10.4z"/><circle cx="19.6" cy="18.6" r="1.9"/></svg></div>
+          <div>
+            <div class="integration-name">Yahoo Calendar</div>
+            <div class="integration-desc">Via CalDAV, synchronisation à double sens.</div>
+          </div>
+        </div>
+        <div class="integration-card">
+          <div class="cp-icon other"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0082C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="7.5" cy="12" r="2"/><circle cx="16.5" cy="12" r="2"/></svg></div>
+          <div>
+            <div class="integration-name">Nextcloud</div>
+            <div class="integration-desc">Via CalDAV, synchronisation à double sens.</div>
+          </div>
+        </div>
+        <div class="integration-card">
+          <div class="cp-icon other"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A8A85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="8.5" cy="15" r="1.2" fill="#8A8A85" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="#8A8A85" stroke="none"/><circle cx="15.5" cy="15" r="1.2" fill="#8A8A85" stroke="none"/></svg></div>
+          <div>
+            <div class="integration-name">Tout autre logiciel</div>
+            <div class="integration-desc">Abonnement en lecture seule via lien ICS.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial">
+      <div class="editorial-head">
+        <h2>Pourquoi passer par une page de réservation en ligne ?</h2>
+        <p>Quand un client doit t'appeler ou t'écrire pour prendre rendez-vous, il faut souvent plusieurs échanges avant de trouver un créneau qui convient aux deux. Une page de réservation en ligne supprime cet aller-retour : la personne voit directement tes disponibilités réelles et choisit elle-même son horaire, sans attendre ta réponse.</p>
+      </div>
+      <div class="editorial-grid">
+        <div class="editorial-block">
+          <h3>Moins d'échanges, plus de rendez-vous pris</h3>
+          <p>Beaucoup de demandes de rendez-vous se perdent simplement parce que le premier message n'a pas eu de réponse assez vite. En affichant tes créneaux disponibles en temps réel, tu retires cette friction : le visiteur réserve directement, à n'importe quelle heure, y compris en dehors de tes horaires de travail.</p>
+          <p>Comme le lien se connecte à ton agenda existant (Google Agenda, Outlook, Apple ou tout calendrier compatible CalDAV), il n'y a aucun risque de double réservation : un créneau déjà occupé n'apparaît tout simplement plus comme disponible.</p>
+        </div>
+        <div class="editorial-block">
+          <h3>Un lien à partager n'importe où</h3>
+          <p>Le lien de réservation fonctionne comme n'importe quelle URL : tu peux le mettre dans ta bio Instagram, sur ta carte de visite, dans ta signature d'email, sur ton site internet ou l'envoyer directement par SMS. Le visiteur n'a pas besoin de créer de compte pour réserver un créneau.</p>
+          <p>Chaque réservation, modification ou annulation déclenche automatiquement un email de confirmation, aussi bien pour toi que pour la personne qui a pris rendez-vous, afin que les deux parties gardent une trace claire du rendez-vous fixé.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial">
+      <div class="editorial-head">
+        <h2>Pour quels types d'activité ?</h2>
+        <p>IOCUS Agenda s'adresse à toute personne dont l'activité repose sur des rendez-vous individuels planifiés — professions libérales, artisans, indépendants ou consultants.</p>
+      </div>
+      <div class="usecases-grid">
+        <div class="usecase-card">
+          <span class="uc-tag">Santé & bien-être</span>
+          <p>Ostéopathes, kinés, coachs sportifs ou praticiens en médecine douce, qui reçoivent des patients sur des créneaux fixes tout au long de la semaine.</p>
+        </div>
+        <div class="usecase-card">
+          <span class="uc-tag">Beauté & soin</span>
+          <p>Coiffeurs, esthéticiennes ou barbiers indépendants, dont l'activité dépend directement du remplissage de leur agenda de la journée.</p>
+        </div>
+        <div class="usecase-card">
+          <span class="uc-tag">Conseil & services</span>
+          <p>Avocats, comptables, courtiers ou consultants qui proposent des rendez-vous de premier échange ou de suivi avec leurs clients.</p>
+        </div>
+        <div class="usecase-card">
+          <span class="uc-tag">Artisanat & technique</span>
+          <p>Artisans qui fixent des visites à domicile ou des rendez-vous de devis (dépannage, installation, diagnostic) sans passer par le téléphone.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial">
+      <div class="editorial-head">
+        <h2>Questions fréquentes</h2>
+        <p>Ce qu'on nous demande le plus souvent avant de créer un compte.</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Est-ce vraiment gratuit ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Oui, la création de compte et la mise en place de ta page de réservation ne demandent aucune carte bancaire. Tu peux commencer à recevoir des rendez-vous immédiatement après avoir défini tes disponibilités.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Dois-je connecter un calendrier obligatoirement ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Non, ce n'est pas obligatoire, mais c'est fortement recommandé : ça évite qu'un créneau déjà pris ailleurs (dans ton agenda perso par exemple) soit proposé comme disponible sur ta page de réservation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Le client a-t-il besoin de créer un compte pour réserver ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Non. La personne qui souhaite prendre rendez-vous accède directement à ta page publique, choisit un créneau et renseigne ses coordonnées. Aucune inscription n'est nécessaire de son côté.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Comment un rendez-vous peut-il être annulé ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Le créateur du compte peut annuler un rendez-vous depuis son tableau de bord, et la personne qui a réservé peut également le faire depuis le lien reçu par email. Dans les deux cas, l'autre partie reçoit une notification de l'annulation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Mes données et celles de mes clients sont-elles protégées ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Les données sont hébergées au sein de l'Union Européenne et ne sont utilisées que pour la prise de rendez-vous, les confirmations et la sécurité du service. Le détail complet est expliqué dans notre politique de confidentialité, accessible en bas de page.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <h2>Prêt à ne plus perdre de temps en allers-retours ?</h2>
+      <p>Gratuit pour démarrer. Aucune carte bancaire requise.</p>
+      <button class="btn-lime" onclick="showAuth('signup')">Créer mon lien de réservation →</button>
+    </div>
+  </section>
+
+  <section id="s-auth" class="section">
+    <div class="wrap-narrow">
+      <div id="authFormWrap">
+        <h1 class="page-title" id="authTitle">Créer mon compte</h1>
+        <p class="page-sub">Configure tes disponibilités en 2 minutes.</p>
+
+        <div class="auth-toggle">
+          <button id="tabSignup" class="active" onclick="showAuth('signup')">Créer un compte</button>
+          <button id="tabLogin" onclick="showAuth('login')">Connexion</button>
+        </div>
+
+        <div class="card auth-form">
+          <div class="fld" id="fldBusinessName">
+            <label>Nom de l'entreprise</label>
+            <input type="text" id="authBusinessName" placeholder="Ex : Salon Camille, Cabinet Dupont…">
+          </div>
+          <div class="fld">
+            <label>Email</label>
+            <input type="email" id="authEmail" placeholder="toi@exemple.fr">
+          </div>
+          <div class="fld" id="fldPhone">
+            <label>Numéro de téléphone (facultatif)</label>
+            <input type="tel" id="authPhone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+            <p class="phone-hint">Il te permettra de recevoir tes codes de connexion sur WhatsApp.</p>
+          </div>
+          <div class="fld">
+            <label>Mot de passe</label>
+            <div class="pw-wrap"><input type="password" id="authPassword" placeholder="••••••••" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="togglePw('authPassword',this)" aria-label="Afficher le mot de passe"><svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div>
+          </div>
+          <button class="btn-lime full" id="authSubmitBtn" onclick="submitAuth()">Créer mon compte →</button>
+          <div class="msg" id="authMsg"></div>
+        </div>
+      </div>
+
+      <div class="card" id="authCheckMail" style="display:none;text-align:center;padding:40px 24px;">
+        <div style="font-size:40px;margin-bottom:12px;">📩</div>
+        <h2 style="margin:0 0 10px;">Vérifie ta boîte mail</h2>
+        <p style="color:var(--muted);margin:0 0 24px;">
+          On a envoyé un lien de confirmation à <strong id="authCheckMailAddr"></strong>.<br>
+          Clique dessus, puis reviens ici pour te connecter.
+        </p>
+        <button class="btn-lime" onclick="backToLogin()">Aller à la connexion →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-onboarding" class="section">
+    <div class="wrap-narrow">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <p class="field-label" id="onbStepLabel" style="margin:0;">ÉTAPE 1 SUR 3</p>
+      </div>
+      <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:32px;">
+        <div id="onbProgressBar" style="height:100%;width:33%;background:var(--lime);transition:width .2s;"></div>
+      </div>
+
+      <div class="onb-step" id="onbStep1">
+        <h1 class="page-title">Connecte ton agenda</h1>
+        <p class="page-sub">Pour que tes créneaux existants restent toujours à jour. Tu peux le faire plus tard si tu préfères.</p>
+        <div class="card">
+          <div class="calendar-connect">
+            <div class="cal-provider" id="onbCalGoogle">
+              <div class="cp-left">
+                <div class="cp-icon google"><svg viewBox="0 0 48 48" width="26" height="26"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg></div>
+                <div><div class="cp-name">Google Agenda</div><div class="cp-status" id="onbCalGoogleStatus">Non connecté</div></div>
+              </div>
+              <button class="cp-toggle-btn" onclick="connectCalendar('google', true)">Connecter</button>
+            </div>
+            <div class="cal-provider" id="onbCalMicrosoft">
+              <div class="cp-left">
+                <div class="cp-icon microsoft"><svg viewBox="0 0 23 23" width="24" height="24"><rect x="1" y="1" width="10" height="10" fill="#F35325"/><rect x="12" y="1" width="10" height="10" fill="#81BC06"/><rect x="1" y="12" width="10" height="10" fill="#05A6F0"/><rect x="12" y="12" width="10" height="10" fill="#FFBA08"/></svg></div>
+                <div><div class="cp-name">Microsoft Outlook</div><div class="cp-status" id="onbCalMicrosoftStatus">Non connecté</div></div>
+              </div>
+              <button class="cp-toggle-btn" onclick="connectCalendar('microsoft', true)">Connecter</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:24px;">
+          <button class="btn-lime" onclick="onbGoto(2)">Suivant →</button>
+        </div>
+      </div>
+
+      <div class="onb-step" id="onbStep2" style="display:none;">
+        <h1 class="page-title">Tes horaires</h1>
+        <p class="page-sub">Quand es-tu disponible pour prendre des rendez-vous ?</p>
+        <div class="card">
+          <div class="fld">
+            <label>Jours travaillés</label>
+            <div class="days-grid" id="onbDaysGrid"></div>
+          </div>
+          <div class="row-2">
+            <div class="fld"><label>Début</label><input type="time" id="onbStartTime" value="09:00"></div>
+            <div class="fld"><label>Fin</label><input type="time" id="onbEndTime" value="18:00"></div>
+          </div>
+          <div class="fld">
+            <label>Durée d'un rendez-vous</label>
+            <select id="onbDuration">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 heure</option>
+              <option value="75">1h15</option>
+              <option value="90">1h30</option>
+              <option value="120">2 heures</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:24px;">
+          <button class="btn-ghost" onclick="onbGoto(1)">← Retour</button>
+          <button class="btn-lime" onclick="onbGoto(3)">Suivant →</button>
+        </div>
+      </div>
+
+      <div class="onb-step" id="onbStep3" style="display:none;">
+        <h1 class="page-title">Comment se passent tes rendez-vous ?</h1>
+        <p class="page-sub">Cette info sera affichée à tes clients au moment de réserver.</p>
+        <div class="card">
+          <div class="fld">
+            <label class="onb-mode-opt"><input type="radio" name="onbMode" value="in_person" checked onchange="onbUpdateModeField()"> En personne</label>
+            <label class="onb-mode-opt"><input type="radio" name="onbMode" value="phone" onchange="onbUpdateModeField()"> Par téléphone</label>
+            <label class="onb-mode-opt"><input type="radio" name="onbMode" value="video" onchange="onbUpdateModeField()"> En visio</label>
+          </div>
+          <div class="fld" id="onbModeDetailFld">
+            <label id="onbModeDetailLabel">Adresse</label>
+            <input type="text" id="onbModeDetail" placeholder="12 rue Exemple, 75000 Paris">
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:24px;">
+          <button class="btn-ghost" onclick="onbGoto(2)">← Retour</button>
+          <button class="btn-lime" onclick="onbFinish()">Terminer →</button>
+        </div>
+      </div>
+
+      <div class="onb-step" id="onbStepDone" style="display:none;text-align:center;padding:20px 0;">
+        <div style="font-size:44px;margin-bottom:12px;">🎉</div>
+        <h1 class="page-title">Tout est prêt !</h1>
+        <p class="page-sub">Voici ton lien de réservation, partage-le où tu veux.</p>
+        <div class="link-box" style="max-width:420px;margin:20px auto;">
+          <code id="onbFinalLink">—</code>
+          <button class="copy-btn" onclick="onbCopyLink()">Copier</button>
+        </div>
+        <button class="btn-lime" onclick="goDashboard()" style="margin-top:12px;">Aller à mon tableau de bord →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-dashboard" class="section">
+    <div class="wrap">
+      <h1 class="page-title">Tableau de bord</h1>
+      <p class="page-sub" id="dashSub">Gère tes disponibilités, ton lien et tes rendez-vous.</p>
+
+      <div class="dash-tabs">
+        <button class="active" data-pane="overview" onclick="switchDashTab('overview')">Vue d'ensemble</button>
+        <button data-pane="availability" onclick="switchDashTab('availability')">Disponibilités</button>
+        <button data-pane="link" onclick="switchDashTab('link')">Mon lien</button>
+        <button data-pane="appointments" onclick="switchDashTab('appointments')">Rendez-vous</button>
+      </div>
+
+      <div class="dash-pane active" id="pane-overview">
+        <div class="ov-hero">
+          <div>
+            <div class="ov-greeting" id="ovGreeting">Bonjour 👋</div>
+            <div class="ov-date" id="ovDate">—</div>
+          </div>
+          <div class="ov-quick-actions">
+            <button class="ov-qa-btn" onclick="ovCopyLink()">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2a5 5 0 007.07 7.07l1-1"/></svg>
+              Copier mon lien
+            </button>
+            <button class="ov-qa-btn" onclick="ovShareLink()">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 3.9M15.4 6.6L8.6 10.5"/></svg>
+              Partager mon lien
+            </button>
+            <button class="ov-qa-btn" onclick="ovOpenPublicPage()">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              Voir ma page
+            </button>
+            <button class="ov-qa-btn primary" onclick="goDashboardTab('availability')">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9.5 15l1.2 1.2L14 13"/></svg>
+              Disponibilités
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+            <div class="stat-label">Rendez-vous à venir</div>
+            <div class="stat-value" id="statUpcoming">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 15l1.2 1.2L14 13"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <div class="stat-label">Confirmés ce mois-ci</div>
+            <div class="stat-value" id="statMonth">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2a5 5 0 007.07 7.07l1-1"/></svg></div>
+            <div class="stat-label">Agendas connectés</div>
+            <div class="stat-value" id="statCalendars">—</div>
+          </div>
+        </div>
+
+        <div class="ov-columns">
+          <div class="card next-appt-card">
+            <div class="ov-card-head">
+              <label class="field-label" style="margin:0;">Prochains rendez-vous</label>
+              <button class="ov-link-btn" onclick="goDashboardTab('appointments')">Tout voir →</button>
+            </div>
+            <div id="nextApptBox"><div class="empty-hint">Chargement…</div></div>
+          </div>
+
+          <div class="crosspromo-card">
+            <div class="crosspromo-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <div>
+              <div class="crosspromo-card-title">Un site web pour ton activité ?</div>
+              <div class="crosspromo-card-sub">Publie gratuitement ton site en 24h avec IOCUS Builder, notre autre service.</div>
+            </div>
+            <a class="btn-lime" href="https://dev.iocus.fr" target="_blank" rel="noopener">Découvrir dev.iocus.fr →</a>
+          </div>
+
+          <div class="card ov-link-card">
+            <label class="field-label">Ton lien de réservation</label>
+            <div class="link-box">
+              <code id="ovLinkText">—</code>
+              <button class="copy-btn" onclick="ovCopyLink()">Copier</button>
+              <button class="copy-btn" onclick="ovShareLink()">Partager</button>
+            </div>
+            <div class="ov-link-hint">Partage ce lien à tes clients pour qu'ils réservent un créneau directement, sans aller-retour par email.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-pane" id="pane-availability">
+        <div class="card" style="margin-bottom:24px;">
+          <label class="field-label">Connecter un agenda externe</label>
+          <div class="calendar-connect">
+            <div class="cal-provider" id="calGoogle">
+              <div class="cp-left">
+                <div class="cp-icon google"><svg viewBox="0 0 48 48" width="26" height="26"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg></div>
+                <div><div class="cp-name">Google Agenda</div><div class="cp-status">Non connecté</div></div>
+              </div>
+              <button class="cp-toggle-btn">Connecter</button>
+            </div>
+            <div class="cal-provider" id="calMicrosoft">
+              <div class="cp-left">
+                <div class="cp-icon microsoft"><svg viewBox="0 0 23 23" width="24" height="24"><rect x="1" y="1" width="10" height="10" fill="#F35325"/><rect x="12" y="1" width="10" height="10" fill="#81BC06"/><rect x="1" y="12" width="10" height="10" fill="#05A6F0"/><rect x="12" y="12" width="10" height="10" fill="#FFBA08"/></svg></div>
+                <div><div class="cp-name">Microsoft Outlook</div><div class="cp-status">Non connecté</div></div>
+              </div>
+              <button class="cp-toggle-btn">Connecter</button>
+            </div>
+            <div class="cal-provider" id="calOther">
+              <div class="cp-left">
+                <div class="cp-icon other" style="background:#fff;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A8A85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="8.5" cy="15" r="1.2" fill="#8A8A85" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="#8A8A85" stroke="none"/><circle cx="15.5" cy="15" r="1.2" fill="#8A8A85" stroke="none"/></svg></div>
+                <div><div class="cp-name">Apple, Yahoo, Nextcloud…</div><div class="cp-status">Non connecté</div></div>
+              </div>
+              <button class="cp-toggle-btn" onclick="openCaldavModal()">Ajouter</button>
+            </div>
+          </div>
+          <div id="caldavConnectedList"></div>
+          <div class="cal-note" id="calGeneralMsg" style="display:none;"></div>
+
+          <label class="field-label" style="margin-top:8px;">Abonnement en lecture seule (tout autre logiciel)</label>
+          <div class="link-box">
+            <code id="icsFeedText">—</code>
+            <button class="copy-btn" onclick="copyIcsFeed()">Copier</button>
+          </div>
+          <div class="cal-note" style="margin-top:12px;margin-bottom:0;">Pour un logiciel qui ne supporte ni OAuth ni CalDAV : colle ce lien dans "Ajouter un calendrier par URL". Lecture seule uniquement — pour une synchronisation à double sens, utilise les connexions ci-dessus.</div>
+        </div>
+
+        <div class="card">
+          <label class="field-label">Jours disponibles</label>
+          <div class="days-grid" id="daysGrid"></div>
+          <div class="row-2">
+            <div><label class="field-label">Heure de début</label><input type="time" id="startTime" value="09:00"></div>
+            <div><label class="field-label">Heure de fin</label><input type="time" id="endTime" value="17:00"></div>
+          </div>
+          <div class="row-1">
+            <label class="field-label">Durée du rendez-vous</label>
+            <select id="duration">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 heure</option>
+              <option value="75">1h15</option>
+              <option value="90">1h30</option>
+              <option value="120">2 heures</option>
+            </select>
+          </div>
+          <div class="row-1">
+            <label class="field-label">Nom affiché à tes clients</label>
+            <input type="text" id="businessName" placeholder="Ex : Cabinet Dupont, Coach Julie…">
+          </div>
+          <button class="btn-lime" onclick="saveAvailability()">Enregistrer</button>
+          <div class="msg" id="availMsg"></div>
+        </div>
+      </div>
+
+      <div class="dash-pane" id="pane-link">
+        <div class="card" style="margin-bottom:20px;">
+          <label class="field-label">Identifiant de ton lien</label>
+          <div class="row-1" style="display:flex;gap:10px;align-items:flex-end;">
+            <div style="flex:1;"><input type="text" id="slugInput" placeholder="mon-nom"></div>
+            <button class="btn-lime" onclick="saveSlug()" style="height:46px;">Mettre à jour</button>
+          </div>
+          <div class="msg" id="slugMsg"></div>
+          <label class="field-label" style="margin-top:20px;">Ton lien public de réservation</label>
+          <div class="link-box">
+            <code id="publicLinkText">—</code>
+            <button class="copy-btn" onclick="copyPublicLink()">Copier</button>
+          </div>
+        </div>
+
+        <label class="field-label">Type d'événement</label>
+        <div class="evt-type-card">
+          <div class="evt-type-main">
+            <div class="evt-type-title" id="evtTypeTitle">Rendez-vous</div>
+            <div class="evt-type-meta" id="evtTypeMeta">30 min · Coup de fil · Entretien individuel</div>
+          </div>
+          <div class="evt-type-actions">
+            <button class="copy-btn" onclick="copyPublicLink()">Copier le lien</button>
+            <button class="btn-ghost" id="evtTypeViewBtn" onclick="window.open(document.getElementById('publicLinkText').textContent,'_blank')">Voir la page ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-pane" id="pane-appointments">
+        <div class="appt-layout">
+          <div class="appt-list-pane" id="apptListWrap"><div class="empty-hint">Chargement…</div></div>
+          <div class="appt-detail-pane" id="apptDetailPane"><div class="appt-detail-empty">Sélectionne un rendez-vous pour voir le détail.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-booking" class="section">
+    <div class="wrap">
+      <div id="bookingLoading" class="center-loading"><span class="loader"></span></div>
+      <div id="bookingContent" style="display:none;">
+        <h1 class="page-title" id="bookingTitle">Prendre rendez-vous</h1>
+        <p class="page-sub" id="bookingSub">Choisis une date, puis un créneau.</p>
+
+        <div class="cal-picker-grid">
+          <div class="cal-info-panel">
+            <div class="cal-info-name" id="calInfoName">—</div>
+            <div class="cal-info-title" id="calInfoTitle">Rendez-vous</div>
+            <div class="cal-info-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span id="calInfoDuration">30 min</span>
+            </div>
+            <div class="cal-info-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Coup de fil</span>
+            </div>
+          </div>
+          <div class="cal-body-panel">
+            <div class="cal-nav">
+              <button class="cal-nav-btn" id="calPrevBtn" onclick="calShiftMonth(-1)">‹</button>
+              <b id="calMonthLabel">—</b>
+              <button class="cal-nav-btn" onclick="calShiftMonth(1)">›</button>
+            </div>
+            <div class="cal-body-grid" id="calBodyGrid">
+              <div>
+                <div class="cal-dow-row"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                <div class="cal-days-grid" id="calDaysGrid"></div>
+                <div class="cal-tz-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>
+                  <span id="calTzLabel">Fuseau horaire local</span>
+                </div>
+              </div>
+              <div class="cal-slots-col" id="calSlotsCol" style="display:none;">
+                <div class="cal-slots-date" id="calSlotsDate">—</div>
+                <div class="cal-slots-count" id="calSlotsCount"></div>
+                <div class="cal-slots-list" id="calSlotsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="bookingNotFound" style="display:none;text-align:center;padding:80px 20px;">
+        <h1 class="page-title">Lien introuvable</h1>
+        <p class="page-sub">Ce lien de réservation n'existe pas ou n'est plus actif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-cancel" class="section">
+    <div class="wrap-narrow">
+      <div class="card cancel-box" id="cancelBox">
+        <div class="center-loading"><span class="loader"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-legal" class="section">
+    <div class="wrap-narrow legal-page" id="legalContent"></div>
+  </section>
+
+  <section id="s-contact" class="section">
+    <div class="wrap-narrow">
+      <button class="back-link" onclick="goHome()">← Retour</button>
+      <h1 class="page-title">Aide &amp; contact</h1>
+      <p class="page-sub">Une question, un souci, une idée ? On est là.</p>
+
+      <div class="contact-tiles">
+        <a class="contact-tile" href="https://wa.me/33952767161" target="_blank" rel="noopener">
+          <div class="contact-tile-icon">📱</div>
+          <div class="contact-tile-text">
+            <div class="contact-tile-title">Par WhatsApp</div>
+            <div class="contact-tile-sub">09 52 76 71 61</div>
+          </div>
+          <div class="contact-tile-arrow">→</div>
+        </a>
+
+        <a class="contact-tile" href="https://contact.iocus.fr" target="_blank" rel="noopener">
+          <div class="contact-tile-icon">💬</div>
+          <div class="contact-tile-text">
+            <div class="contact-tile-title">Prise de contact rapide</div>
+            <div class="contact-tile-sub">contact.iocus.fr</div>
+          </div>
+          <div class="contact-tile-arrow">→</div>
+        </a>
+
+        <a class="contact-tile" href="mailto:contact@iocus.fr">
+          <div class="contact-tile-icon">✉️</div>
+          <div class="contact-tile-text">
+            <div class="contact-tile-title">Par email</div>
+            <div class="contact-tile-sub">contact@iocus.fr</div>
+          </div>
+          <div class="contact-tile-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="overlay" id="overlayBook">
+  <div class="modal-box">
+    <div class="modal-hd"><span class="modal-hd-title" id="bookModalTitle">Confirmer le créneau</span><button class="modal-close" onclick="closeOverlay('overlayBook')">✕</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Nom complet</label><input type="text" id="clientName" placeholder="Jean Dupont"></div>
+      <div class="fld"><label>Email</label><input type="email" id="clientEmail" placeholder="jean@exemple.fr"></div>
+      <div class="fld"><label>Téléphone</label><input type="tel" id="clientPhone" placeholder="06 12 34 56 78"></div>
+      <div class="fld"><label>Comment souhaitez-vous être contacté(e) ?</label>
+        <select id="clientContactPref">
+          <option value="email">Par email</option>
+          <option value="call">Par appel téléphonique</option>
+          <option value="sms">Par SMS</option>
+          <option value="no_preference">Peu importe</option>
+        </select>
+      </div>
+      <div class="fld"><label>Motif du rendez-vous</label><textarea id="clientReason" rows="3" placeholder="Point sur le projet…"></textarea></div>
+      <div class="msg error" id="bookFormMsg"></div>
+    </div>
+    <div class="modal-foot"><button class="btn-ghost" onclick="closeOverlay('overlayBook')">Annuler</button><button class="btn-lime" id="confirmBtn" onclick="confirmBooking()">Confirmer</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlaySuccess">
+  <div class="modal-box"><div class="modal-body success-box"><div class="success-icon">✓</div><h3>Rendez-vous confirmé !</h3><p id="successDetail"></p></div>
+    <div class="modal-foot" style="justify-content:center;"><button class="btn-lime" onclick="closeOverlay('overlaySuccess')">Fermer</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayCreatorCancel">
+  <div class="modal-box">
+    <div class="modal-hd"><span class="modal-hd-title">Annuler ce rendez-vous ?</span><button class="modal-close" onclick="closeOverlay('overlayCreatorCancel')">✕</button></div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Le client recevra un email l'informant de l'annulation.</p>
+      <div class="fld"><label>Motif (optionnel)</label><textarea id="creatorCancelReason" rows="3" placeholder="Empêchement, report…"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn-ghost" onclick="closeOverlay('overlayCreatorCancel')">Retour</button><button class="btn-lime" style="background:var(--red);color:#fff;" onclick="doCreatorCancel()">Annuler le RDV</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayCaldav">
+  <div class="modal-box">
+    <div class="modal-hd"><span class="modal-hd-title">Connecter un agenda</span><button class="modal-close" onclick="closeOverlay('overlayCaldav')">✕</button></div>
+    <div class="modal-body">
+      <div class="fld">
+        <label>Plateforme</label>
+        <select id="caldavProvider" onchange="onCaldavProviderChange()">
+          <option value="icloud">Apple iCloud</option>
+          <option value="yahoo">Yahoo Calendar</option>
+          <option value="nextcloud">Nextcloud / Autre serveur CalDAV</option>
+        </select>
+      </div>
+      <div class="fld" id="caldavUrlFld" style="display:none;"><label>URL du serveur CalDAV</label><input type="text" id="caldavServerUrl" placeholder="https://mon-serveur.fr/remote.php/dav"></div>
+      <div class="fld"><label>Identifiant / email</label><input type="text" id="caldavUsername" placeholder="toi@exemple.fr"></div>
+      <div class="fld"><label>Mot de passe</label><input type="password" id="caldavPassword" placeholder="Mot de passe d'application"></div>
+      <div class="cal-note" id="caldavHint" style="margin-bottom:0;"></div>
+      <div class="msg error" id="caldavMsg"></div>
+    </div>
+    <div class="modal-foot"><button class="btn-ghost" onclick="closeOverlay('overlayCaldav')">Annuler</button><button class="btn-lime" id="caldavConnectBtn" onclick="submitCaldav()">Connecter</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayGeneric">
+  <div class="modal-box">
+    <div class="modal-hd"><span class="modal-hd-title" id="genericModalTitle">—</span><button class="modal-close" onclick="closeOverlay('overlayGeneric')">✕</button></div>
+    <div class="modal-body" id="genericModalBody"></div>
+    <div class="modal-foot"><button class="btn-lime full" onclick="closeOverlay('overlayGeneric')">Compris</button></div>
+  </div>
+</div>
+
+<div class="overlay settings-overlay" id="overlaySettings">
+  <div class="settings-panel">
+    <div class="settings-hd">
+      <span class="settings-hd-title">Paramètres du compte</span>
+      <button class="modal-close" onclick="closeOverlay('overlaySettings')">✕</button>
+    </div>
+    <div class="settings-profile-block">
+      <div class="settings-avatar" id="settingsAvatar">—</div>
+      <div>
+        <div class="settings-profile-name" id="settingsProfileName">—</div>
+        <div class="settings-profile-email" id="settingsProfileEmail">—</div>
+      </div>
+    </div>
+    <div class="settings-body">
+      <div class="settings-group">
+        <div class="settings-group-label">Mon compte</div>
+        <button class="settings-row" onclick="openProfilModal()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/></svg><span>Profil</span></button>
+        <button class="settings-row" onclick="closeOverlay('overlaySettings');goDashboardTab('availability')"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9.5 15l1.2 1.2L14 13"/></svg><span>Calendrier</span></button>
+        <button class="settings-row" onclick="closeOverlay('overlaySettings');goDashboardTab('link')"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2a5 5 0 007.07 7.07l1-1"/></svg><span>Mon lien</span></button>
+        <button class="settings-row" onclick="closeOverlay('overlaySettings');showLegal('confidentialite')"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Confidentialité</span></button>
+      </div>
+      <div class="settings-group">
+        <div class="settings-group-label">Application</div>
+        <button class="settings-row" id="settingsInstallRow" onclick="triggerInstall()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span id="settingsInstallLabel">Installer l'application</span></button>
+      </div>
+      <div class="settings-group">
+        <div class="settings-group-label">Compte</div>
+        <button class="settings-row" onclick="window.location.href='mailto:contact@iocus.fr'"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 1.8-2.5 3.5"/><path d="M12 17.2v.1"/></svg><span>Aide &amp; contact</span></button>
+        <button class="settings-row danger" onclick="closeOverlay('overlaySettings');doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Déconnexion</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayProfil">
+  <div class="modal-box">
+    <div class="modal-hd"><span class="modal-hd-title">Profil</span><button class="modal-close" onclick="closeOverlay('overlayProfil')">✕</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Email</label><input type="text" id="profilEmail" disabled></div>
+      <div class="fld">
+        <label>Numéro de téléphone (facultatif)</label>
+        <input type="tel" id="profilPhone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+        <p class="phone-hint" id="profilPhoneMsg" role="status"></p>
+        <button type="button" class="phone-link" id="profilPhoneSend">Vérifier ce numéro</button>
+        <button type="button" class="phone-link" id="profilPhoneRemove" hidden>Supprimer le numéro</button>
+        <div id="profilPhoneCodeBox" hidden>
+          <input type="text" id="profilPhoneCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres" aria-label="Code reçu sur WhatsApp" style="margin-top:10px;">
+          <button type="button" class="phone-link" id="profilPhoneConfirm">Confirmer le code</button>
+        </div>
+      </div>
+      <div class="fld"><label>Nom affiché aux clients</label><input type="text" id="profilBusinessName" disabled></div>
+      <div class="cal-note" style="margin:-4px 0 18px;">Pour modifier ton nom affiché, rends-toi dans l'onglet Disponibilités.</div>
+      <div class="fld"><label>Nouveau mot de passe</label><input type="password" id="profilNewPassword" placeholder="••••••••"></div>
+      <div class="fld"><label>Confirmer le mot de passe</label><input type="password" id="profilConfirmPassword" placeholder="••••••••"></div>
+      <div class="msg" id="profilMsg"></div>
+    </div>
+    <div class="modal-foot"><button class="btn-ghost" onclick="closeOverlay('overlayProfil')">Fermer</button><button class="btn-lime" id="profilSaveBtn" onclick="submitProfilPassword()">Mettre à jour le mot de passe</button></div>
+  </div>
+</div>
+
+<div class="traffictrade-ad">
+  <div></div>
+  <script src="https://traffictrade.fr/ads.js" data-token="83T4c1Blv1f2illdryYX2gOjgF2AKSIm"></script>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-logo"><div class="footer-logo-px"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span>IOCUS</span><span>Agenda</span></div>
+    <div class="footer-social">
+      <a href="https://www.tiktok.com/@iocus_officiel" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.16 8.16 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1-.06z"/></svg>@iocus_officiel</a>
+      <span style="color:var(--border);">·</span>
+      <a href="https://www.instagram.com/iocus_officiel" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@iocus_officiel</a>
+      <span style="color:var(--border);">·</span>
+      <a href="mailto:contact@iocus.fr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>contact@iocus.fr</a>
+    </div>
+    <div class="footer-copy">© 2026 IOCUS — Tous droits réservés</div>
+    <div class="footer-legal">
+      <a href="/guides.html">Guides</a>
+      <span style="color:var(--border);">·</span>
+      <a href="#" onclick="showLegal('cgu');return false;">CGU</a>
+      <span style="color:var(--border);">·</span>
+      <a href="#" onclick="showLegal('confidentialite');return false;">Politique de confidentialité</a>
+      <span style="color:var(--border);">·</span>
+      <a href="#" onclick="showLegal('mentions');return false;">Mentions légales</a>
+      <span style="color:var(--border);">·</span>
+      <a href="#" onclick="openCookieSettings();return false;">Gérer les cookies</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-banner-in">
+    <div class="cookie-banner-text">
+      <b>🍪 Cookies</b>
+      <p>Les cookies strictement nécessaires (connexion, réservation) sont toujours actifs. Avec votre accord, nous activons aussi des cookies publicitaires (Google AdSense) permettant d'afficher des annonces, y compris personnalisées selon vos centres d'intérêt. Ce service peut collecter votre adresse IP, navigateur et appareil. Détails et gestion de vos choix dans nos <a href="#" onclick="showLegal('cgu');return false;">CGU</a> et notre <a href="#" onclick="showLegal('confidentialite');return false;">politique de confidentialité</a>.</p>
+    </div>
+    <div class="cookie-btn-group">
+      <button class="cookie-refuse-btn" onclick="refuseCookies()">Refuser</button>
+      <button class="btn-lime cookie-accept-btn" onclick="acceptCookies()">Accepter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const SUPA_URL  = 'https://lseovxcaioaskhvqwzna.supabase.co';
+const SUPA_ANON = 'sb_publishable_XMcI_GV9Id4WEtookeQaMw_CAvXaiwZ';
+
+const BOOKING_API_URL = './booking_api.php';
+const CALENDAR_OAUTH_URL = './calendar_oauth.php';
+
+const sb = supabase.createClient(SUPA_URL, SUPA_ANON);
+
+  (function(){
+    var GATEWAY = 'https://iocus.consolex1.com';
+    var CACHE = 'ctx_2fa_ok';
+    var current = null, root = null, locked = [];
+
+    function claims(token){
+      try{ var p = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); while(p.length % 4) p += '='; return JSON.parse(atob(p)); }
+      catch(e){ return {}; }
+    }
+    function cached(){ try{ return localStorage.getItem(CACHE); }catch(e){ return null; } }
+    function remember(id){ try{ localStorage.setItem(CACHE, id); }catch(e){} }
+    function api(path, body){
+      return sb.auth.getSession().then(function(r){
+        var s = r.data && r.data.session;
+        if(!s) throw new Error('Session expirée : reconnectez-vous.');
+        var ctrl = new AbortController(), timer = setTimeout(function(){ ctrl.abort(); }, 45000);
+        return fetch(GATEWAY + '/v1/login/' + path, {
+          method: body ? 'POST' : 'GET',
+          headers: Object.assign({ Authorization: 'Bearer ' + s.access_token }, body ? { 'Content-Type': 'application/json' } : {}),
+          body: body ? JSON.stringify(body) : undefined,
+          signal: ctrl.signal
+        }).then(function(res){
+          return res.json().catch(function(){ return {}; }).then(function(j){
+            if(!res.ok || !j.ok) throw new Error(j.error || 'Service de vérification indisponible.');
+            return j;
+          });
+        }, function(){ throw new Error('Service de vérification injoignable. Réessayez.'); })
+          .finally(function(){ clearTimeout(timer); });
+      });
+    }
+
+    function el(tag, text, cls){ var n = document.createElement(tag); if(text) n.textContent = text; if(cls) n.className = cls; return n; }
+    function button(text, cls, fn){ var b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); return b; }
+    function open(){
+      if(root) return;
+      root = el('div'); root.id = 'ctx2fa'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true');
+      Array.prototype.forEach.call(document.body.children, function(n){ if(!n.inert){ n.inert = true; locked.push(n); } });
+      document.body.appendChild(root);
+    }
+    function close(){
+      locked.forEach(function(n){ n.inert = false; }); locked = [];
+      if(root){ root.remove(); root = null; }
+    }
+    function done(){ remember(current); close(); }
+    function screen(title, lead){
+      open();
+      if(window.ctxHideSplash) window.ctxHideSplash();
+      var card = el('div', '', 'c2-card'), err = el('p', '', 'c2-err');
+      err.setAttribute('role', 'alert');
+      card.appendChild(el('h3', title));
+      if(lead) card.appendChild(el('p', lead, 'c2-lead'));
+      card.appendChild(err);
+      var body = el('div'); card.appendChild(body);
+      card.appendChild(button('Se déconnecter', 'c2-link', function(){
+        sb.auth.signOut({ scope: 'local' }).then(function(){ window.location.reload(); });
+      }));
+      root.textContent = ''; root.appendChild(card);
+      return { body: body, error: function(m){ err.textContent = m || ''; } };
+    }
+
+    function check(){
+      var id = current;
+      if(cached() !== id) screen('Vérification…', 'Un instant.');
+      api('status').then(function(r){
+        if(id !== current) return;
+        if(!r.required) return done();
+        try{ localStorage.removeItem(CACHE); }catch(e){}
+        if(r.pending) return codeScreen(r, r.pending);
+        if(r.channels.length > 1) return choose(r);
+        send(r, 'email');
+      }).catch(function(e){
+        if(id !== current || cached() === id) return;
+        var v = screen('Vérification impossible', 'Votre connexion doit être confirmée par un code.');
+        v.error(e.message);
+        v.body.appendChild(button('Réessayer', 'btn-lime full', check));
+      });
+    }
+    function choose(r, message){
+      var v = screen('Où recevoir votre code ?', 'Choisissez comment confirmer votre connexion.');
+      v.error(message);
+      v.body.appendChild(button('Par e-mail (' + r.email + ')', 'btn-lime full', function(){ send(r, 'email'); }));
+      if(r.channels.indexOf('whatsapp') > -1) v.body.appendChild(button('Sur WhatsApp (' + r.phone + ')', 'c2-alt', function(){ send(r, 'whatsapp'); }));
+    }
+    function send(r, channel){
+      var id = current;
+      screen('Envoi du code…', channel === 'whatsapp' ? 'Sur WhatsApp.' : 'Par e-mail.');
+      api('send', { channel: channel }).then(function(j){
+        if(id !== current) return;
+        if(!j.required) return done();
+        codeScreen(r, channel);
+      }).catch(function(e){ if(id === current) choose(r, e.message); });
+    }
+    function codeScreen(r, channel){
+      var lead = channel === 'whatsapp' ? 'Code envoyé sur WhatsApp au ' + r.phone + '.' : 'Code envoyé à ' + r.email + '. Pensez à vérifier les indésirables.';
+      if(channel === 'email' && r.newPhone) lead += ' En validant, le numéro ' + r.newPhone + ' sera associé à votre compte.';
+      var v = screen('Saisissez le code', lead);
+      var form = el('form'), input = el('input', '', 'c2-code'), ok = el('button', 'Valider', 'btn-lime full');
+      input.type = 'text'; input.inputMode = 'numeric'; input.autocomplete = 'one-time-code'; input.maxLength = 6;
+      input.placeholder = '000000'; input.setAttribute('aria-label', 'Code à 6 chiffres');
+      ok.type = 'submit';
+      form.appendChild(input); form.appendChild(ok); v.body.appendChild(form);
+      v.body.appendChild(button(r.channels.length > 1 ? 'Renvoyer ou changer de méthode' : 'Renvoyer le code', 'c2-alt', function(){
+        if(r.channels.length > 1) choose(r); else send(r, 'email');
+      }));
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var code = input.value.replace(/\D/g, ''), id = current;
+        if(code.length !== 6){ v.error('Saisissez les 6 chiffres.'); return; }
+        ok.disabled = true; v.error('');
+        api('verify', { code: code }).then(function(){ if(id === current) done(); })
+          .catch(function(err){ ok.disabled = false; v.error(err.message); });
+      });
+      input.focus();
+    }
+
+    (function(){
+      var $ = function(id){ return document.getElementById(id); };
+      var overlay = $('overlayProfil'), input = $('profilPhone'), msg = $('profilPhoneMsg'),
+          sendBtn = $('profilPhoneSend'), removeBtn = $('profilPhoneRemove'),
+          box = $('profilPhoneCodeBox'), codeIn = $('profilPhoneCode'), okBtn = $('profilPhoneConfirm');
+      if(!overlay || !input) return;
+      var wasOpen = false;
+      function show(phone){
+        input.value = phone || ''; removeBtn.hidden = !phone;
+        box.hidden = true; codeIn.value = '';
+      }
+      function run(btn, promise, ok){
+        btn.disabled = true; msg.textContent = 'Un instant…';
+        promise.then(ok).catch(function(e){ msg.textContent = e.message; }).finally(function(){ btn.disabled = false; });
+      }
+
+      function saveMeta(phone){
+        return sb.auth.updateUser({ data: { phone: phone ? phone.replace('+', '') : null } }).then(function(r){
+          if(!r.error && r.data && r.data.user) currentUser = r.data.user;
+        });
+      }
+      new MutationObserver(function(){
+        var isOpen = overlay.classList.contains('show');
+        if(isOpen && !wasOpen){
+          show(null); msg.textContent = 'Chargement…';
+          api('phone').then(function(r){
+            show(r.phone);
+            msg.textContent = r.phone ? 'Numéro vérifié : vous pouvez recevoir vos codes sur WhatsApp.' : 'Un code de confirmation sera envoyé sur WhatsApp.';
+          }).catch(function(e){ msg.textContent = e.message; });
+        }
+        wasOpen = isOpen;
+      }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      sendBtn.addEventListener('click', function(){
+        run(sendBtn, api('phone/send', { number: input.value }), function(){
+          box.hidden = false; msg.textContent = 'Code envoyé sur WhatsApp.'; codeIn.focus();
+        });
+      });
+      okBtn.addEventListener('click', function(){
+        run(okBtn, api('phone/verify', { code: codeIn.value }), function(r){
+          show(r.phone); msg.textContent = 'Numéro enregistré.'; return saveMeta(r.phone);
+        });
+      });
+      removeBtn.addEventListener('click', function(){
+
+        run(removeBtn, saveMeta(null).then(function(){ return api('phone/remove', {}); }), function(){
+          show(null); msg.textContent = 'Numéro supprimé.';
+        });
+      });
+
+      [[input, sendBtn], [codeIn, okBtn]].forEach(function(pair){
+        pair[0].addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); pair[1].click(); } });
+      });
+    })();
+
+    sb.auth.onAuthStateChange(function(event, session){
+      if(!session){ current = null; close(); return; }
+      var c = claims(session.access_token);
+      var needs = !c.amr || c.amr.some(function(a){ return (a.method || a) === 'password'; });
+      if(!needs){ current = null; close(); return; }
+      if(c.session_id === current) return;
+      current = c.session_id;
+
+      setTimeout(check, 0);
+    });
+  })();
+
+const DOW_LABELS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const DOW_KEYS   = ['mon','tue','wed','thu','fri','sat','sun'];
+const MONTH_NAMES = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+let currentUser = null;
+let creatorConfig = null;
+
+const NAV_ICONS = {
+  overview: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  login: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>',
+  signup: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+  install: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 1.8-2.5 3.5"/><path d="M12 17.2v.1"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>'
+};
+
+function getInitials(email){
+  if(!email) return '?';
+  return email.trim().charAt(0).toUpperCase();
+}
+
+function renderNav(){
+  const nav = document.getElementById('navBar');
+  const contactBtn = `<button onclick="showSection('s-contact')">${NAV_ICONS.help || ''}Aide &amp; contact</button>`;
+  if(currentUser){
+    nav.innerHTML = `
+      <button onclick="goDashboardTab('overview')">${NAV_ICONS.overview}Tableau de bord</button>
+      ${contactBtn}
+      <button class="primary" onclick="openSettingsPanel()">${NAV_ICONS.settings}Paramètres</button>
+      <button class="danger" onclick="doLogout()">${NAV_ICONS.logout}Déconnexion</button>`;
+  } else {
+    nav.innerHTML = `
+      <button onclick="showAuth('login')">${NAV_ICONS.login}Connexion</button>
+      ${contactBtn}
+      <button class="primary" onclick="showAuth('signup')">${NAV_ICONS.signup}Créer mon compte</button>`;
+  }
+}
+
+function openSettingsPanel(){
+  document.getElementById('navBar').classList.remove('open');
+  const email = currentUser?.email || '—';
+  document.getElementById('settingsAvatar').textContent = getInitials(email);
+  document.getElementById('settingsProfileName').textContent = creatorConfig?.business_name || email.split('@')[0];
+  document.getElementById('settingsProfileEmail').textContent = email;
+  const installRow = document.getElementById('settingsInstallRow');
+  const installLabel = document.getElementById('settingsInstallLabel');
+  if(canOfferInstall()){
+    installRow.style.display = 'flex';
+    installLabel.textContent = "Installer l'application";
+  } else if(isStandalone()){
+    installRow.style.display = 'flex';
+    installLabel.textContent = 'Application installée ✓';
+    installRow.onclick = null;
+  } else {
+    installRow.style.display = 'none';
+  }
+  openOverlay('overlaySettings');
+}
+
+function openProfilModal(){
+  closeOverlay('overlaySettings');
+  document.getElementById('profilEmail').value = currentUser?.email || '';
+  document.getElementById('profilBusinessName').value = creatorConfig?.business_name || '';
+  document.getElementById('profilNewPassword').value = '';
+  document.getElementById('profilConfirmPassword').value = '';
+  document.getElementById('profilMsg').textContent = '';
+  openOverlay('overlayProfil');
+}
+
+async function submitProfilPassword(){
+  const pass = document.getElementById('profilNewPassword').value;
+  const confirm = document.getElementById('profilConfirmPassword').value;
+  const msg = document.getElementById('profilMsg');
+  msg.className = 'msg error';
+  if(!pass || pass.length < 6){ msg.textContent = 'Le mot de passe doit contenir au moins 6 caractères.'; return; }
+  if(pass !== confirm){ msg.textContent = 'Les deux mots de passe ne correspondent pas.'; return; }
+
+  const btn = document.getElementById('profilSaveBtn');
+  btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: pass });
+  btn.disabled = false;
+
+  if(error){ msg.textContent = "Erreur : " + error.message; return; }
+  msg.className = 'msg ok';
+  msg.textContent = 'Mot de passe mis à jour.';
+  document.getElementById('profilNewPassword').value = '';
+  document.getElementById('profilConfirmPassword').value = '';
+}
+
+async function goDashboardTab(name){
+  await goDashboard();
+  switchDashTab(name);
+}
+
+function toggleMobileNav(){
+  document.getElementById('navBar').classList.toggle('open');
+}
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('navBar').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function goHome(){
+  history.pushState({}, '', location.pathname);
+  route();
+}
+
+const LEGAL_PAGES = {
+  cgu: {
+    title: 'Conditions Générales d\'Utilisation',
+    html: `
+      <h2>1. Objet</h2>
+      <p>IOCUS Agenda est un service édité par IOCUS permettant à un professionnel ("le Créateur") de publier ses disponibilités et à ses clients ("les Visiteurs") de réserver un créneau en ligne. L'utilisation du service implique l'acceptation pleine et entière des présentes conditions.</p>
+      <h2>2. Compte Créateur</h2>
+      <p>La création d'un compte requiert une adresse email valide. Le Créateur est responsable de la confidentialité de ses identifiants et de l'exactitude des informations qu'il publie (horaires, durée des rendez-vous, nom affiché).</p>
+      <h2>3. Réservations</h2>
+      <p>Un rendez-vous est confirmé dès validation du formulaire de réservation par le Visiteur. Le Créateur comme le Visiteur peuvent annuler un rendez-vous confirmé depuis leur espace respectif ; l'autre partie en est alors notifiée.</p>
+      <h2>4. Disponibilité du service</h2>
+      <p>IOCUS met tout en œuvre pour assurer un accès continu au service mais ne garantit pas une disponibilité ininterrompue (maintenance, incidents techniques, tiers connectés comme Google Agenda ou Microsoft Outlook).</p>
+      <h2>5. Responsabilité</h2>
+      <p>IOCUS agit comme simple intermédiaire technique de prise de rendez-vous et n'intervient pas dans la relation contractuelle entre le Créateur et ses clients.</p>
+      <h2>6. Résiliation</h2>
+      <p>Chaque utilisateur peut demander la suppression de son compte et de ses données à tout moment en écrivant à <a href="mailto:contact@iocus.fr">contact@iocus.fr</a>.</p>
+      <h2>7. Modification des CGU</h2>
+      <p>IOCUS peut modifier les présentes CGU à tout moment ; les utilisateurs seront informés de tout changement substantiel.</p>
+    `
+  },
+  confidentialite: {
+    title: 'Politique de confidentialité',
+    html: `
+      <h2>1. Données collectées</h2>
+      <p>Selon votre usage du service, IOCUS collecte : votre email et mot de passe (Créateur), le nom affiché de votre activité, vos disponibilités, ainsi que — pour les Visiteurs — le nom, l'email, le téléphone et le motif renseignés lors d'une réservation.</p>
+      <p>Si vous utilisez le chat en direct, sont également collectés : votre prénom, votre email (si vous le renseignez ou si vous êtes connecté), le contenu des messages échangés, les éventuelles pièces jointes que vous envoyez, ainsi que la note de satisfaction que vous pouvez attribuer à la fin de l'échange.</p>
+      <p>De façon automatique et nécessaire au bon fonctionnement et à la sécurité du site, sont également collectés à chaque visite : votre <b>adresse IP</b>, le <b>nom et la version de votre navigateur</b>, ainsi que le <b>type d'appareil et de système d'exploitation</b> utilisés.</p>
+      <h2>2. Finalité</h2>
+      <p>Ces données sont utilisées exclusivement pour permettre la prise de rendez-vous, l'envoi de confirmations et rappels par email ou SMS, la synchronisation avec un agenda externe si vous l'activez, la sécurité du service (prévention de la fraude et des abus) et le bon fonctionnement du chat en direct.</p>
+      <h2>3. Chat en direct</h2>
+      <p>Le site intègre un module de chat en direct développé et hébergé par IOCUS (aucun prestataire tiers). Les messages échangés, ainsi que les éventuelles pièces jointes envoyées, sont associés à une session identifiée par un identifiant technique et stockés sur nos serveurs (Supabase) afin de pouvoir vous répondre, y compris en différé par un membre de l'équipe. Vous pouvez demander à recevoir la transcription de votre conversation par email et noter votre échange à la fin de celui-ci. Ces messages, pièces jointes et notes sont conservés pendant une durée maximale de 12 mois, puis supprimés.</p>
+      <h2>4. Publicité (Google AdSense)</h2>
+      <p>Le site peut afficher des annonces publicitaires fournies par Google AdSense. Une fois votre consentement donné via le bandeau cookies, Google et ses partenaires publicitaires peuvent déposer des cookies ou utiliser des identifiants d'appareil afin d'afficher des annonces, y compris personnalisées en fonction de vos visites sur ce site et d'autres sites. Ces partenaires peuvent également collecter votre adresse IP.</p>
+      <p>Vous pouvez à tout moment retirer votre consentement via le lien <a href="#" onclick="openCookieSettings();return false;">« Gérer les cookies »</a> en bas de page, ou gérer la personnalisation des annonces Google directement depuis <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">le centre de publicité Google</a>. Plus d'informations sur <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">l'utilisation des données par Google à des fins publicitaires</a>.</p>
+      <h2>5. Hébergement</h2>
+      <p>Les données sont hébergées auprès de Supabase (base de données) et d'IONOS (envoi d'emails), au sein de l'Union Européenne.</p>
+      <h2>6. Partage avec des tiers</h2>
+      <p>Vos données ne sont jamais vendues. Elles peuvent être transmises à Google ou Microsoft uniquement si vous connectez volontairement votre agenda à ces services, et à Google AdSense si vous acceptez les cookies publicitaires. Le chat en direct est un service interne IOCUS et ne partage aucune donnée avec un tiers.</p>
+      <h2>7. Durée de conservation</h2>
+      <p>Les données sont conservées tant que le compte est actif, puis supprimées dans un délai raisonnable après une demande de suppression.</p>
+      <h2>8. Vos droits</h2>
+      <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour l'exercer, contactez <a href="mailto:contact@iocus.fr">contact@iocus.fr</a>.</p>
+      <h2>9. Cookies</h2>
+      <p>Le service utilise des cookies techniques nécessaires à l'authentification, au bon fonctionnement du site et au chat en direct (service interne, sans cookie tiers), ainsi que — une fois votre consentement donné via le bandeau affiché en bas de page — des cookies publicitaires déposés par Google AdSense. Aucun cookie non essentiel n'est déposé avant votre accord.</p>
+    `
+  },
+  mentions: {
+    title: 'Mentions légales',
+    html: `
+      <h2>Éditeur</h2>
+      <p>Le site IOCUS Agenda est édité par IOCUS, projet personnel et non commercial, à titre d'éditeur particulier (pas de société enregistrée, pas de SIRET/SIREN, aucune monétisation par la vente).<br>Contact : <a href="mailto:contact@iocus.fr">contact@iocus.fr</a></p>
+      <h2>Directeur de la publication</h2>
+      <p>Isaïa Verhaest, en qualité d'éditeur particulier.</p>
+      <h2>Hébergement</h2>
+      <p>Hébergement web : IONOS SARL, 7 place de la Gare, 57200 Sarreguemines, France.<br>Base de données et authentification : Supabase (Union Européenne).</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des éléments graphiques, textes et fonctionnalités du site IOCUS Agenda sont la propriété exclusive d'IOCUS, sauf mention contraire.</p>
+      <h2>Publicité</h2>
+      <p>Ce site peut afficher des annonces publicitaires fournies par Google AdSense, un service de régie publicitaire tiers. Voir notre <a href="#" onclick="showLegal('confidentialite');return false;">politique de confidentialité</a> pour plus de détails.</p>
+      <h2>Responsabilité</h2>
+      <p>IOCUS s'efforce d'assurer l'exactitude des informations diffusées sur le site mais ne saurait être tenu responsable des erreurs ou omissions.</p>
+    `
+  }
+};
+
+function showLegal(type, push){
+  const page = LEGAL_PAGES[type] || LEGAL_PAGES.cgu;
+  document.getElementById('legalContent').innerHTML = `
+    <a class="legal-back" onclick="goHome()">← Retour</a>
+    <h1>${page.title}</h1>
+    <div class="legal-updated">Dernière mise à jour : juillet 2026</div>
+    ${page.html}
+  `;
+  showSection('s-legal');
+  if(push !== false) history.pushState({}, '', `${location.pathname}?legal=${type}`);
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function setSeo(indexable, path){
+  const robots = document.getElementById('robotsMeta');
+  const canon = document.getElementById('canonicalLink');
+  if(robots) robots.setAttribute('content', indexable ? 'index,follow' : 'noindex,follow');
+  if(canon) canon.setAttribute('href', 'https://iocus.fr' + (path || '/'));
+}
+
+async function route(){
+  const params = new URLSearchParams(location.search);
+
+  if(params.has('legal')){
+    setSeo(false);
+    showLegal(params.get('legal'), false);
+    return;
+  }
+
+  if(params.has('book')){
+    setSeo(false);
+    showSection('s-booking');
+    loadPublicBooking(params.get('book'));
+    return;
+  }
+  if(params.has('cancel')){
+    setSeo(false);
+    showSection('s-cancel');
+    loadCancelPage(params.get('cancel'));
+    return;
+  }
+
+  const pathSlug = location.pathname.replace(/^\/+|\/+$/g, '');
+  const RESERVED_PATHS = ['', 'index.html'];
+  if(pathSlug && !RESERVED_PATHS.includes(pathSlug) && !pathSlug.includes('/') && !pathSlug.includes('.')){
+    setSeo(false);
+    showSection('s-booking');
+    loadPublicBooking(pathSlug);
+    return;
+  }
+
+  const { data:{ session } } = await sb.auth.getSession();
+  currentUser = session?.user || null;
+  renderNav();
+
+  if(currentUser){
+    setSeo(false);
+    goDashboard();
+  } else {
+    setSeo(true, '/');
+    showSection('s-landing');
+  }
+}
+
+let authMode = 'signup';
+
+function showAuth(mode){
+  authMode = mode;
+  showSection('s-auth');
+  document.getElementById('authFormWrap').style.display = 'block';
+  document.getElementById('authCheckMail').style.display = 'none';
+  document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+  document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+  document.getElementById('authTitle').textContent = mode === 'signup' ? 'Créer mon compte' : 'Connexion';
+  document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Créer mon compte →' : 'Se connecter →';
+  document.getElementById('authMsg').textContent = '';
+  document.getElementById('fldBusinessName').style.display = mode === 'signup' ? 'block' : 'none';
+  document.getElementById('fldPhone').style.display = mode === 'signup' ? 'block' : 'none';
+}
+
+function backToLogin(){
+  document.getElementById('authEmail').value = '';
+  document.getElementById('authPassword').value = '';
+  document.getElementById('authBusinessName').value = '';
+  document.getElementById('authPhone').value = '';
+  showAuth('login');
+}
+
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.querySelector('.pw-eye-on').style.display = show ? 'none' : '';
+  btn.querySelector('.pw-eye-off').style.display = show ? '' : 'none';
+  btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+}
+
+async function submitAuth(){
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const businessName = document.getElementById('authBusinessName').value.trim();
+  const msg = document.getElementById('authMsg');
+  msg.className = 'msg'; msg.textContent = '';
+
+  if(!email || !password){ msg.className='msg error'; msg.textContent = 'Merci de remplir tous les champs.'; return; }
+  if(password.length < 6){ msg.className='msg error'; msg.textContent = 'Le mot de passe doit faire au moins 6 caractères.'; return; }
+  if(authMode === 'signup' && !businessName){ msg.className='msg error'; msg.textContent = 'Merci d\'indiquer le nom de ton entreprise.'; return; }
+
+  const rawPhone = authMode === 'signup' ? document.getElementById('authPhone').value.trim() : '';
+  let phone = rawPhone.replace(/[^\d+]/g, '').replace(/^\+|^00/, '');
+  if(/^0\d{9}$/.test(phone)) phone = '33' + phone.slice(1);
+  if(rawPhone && !/^[1-9]\d{7,14}$/.test(phone)){ msg.className='msg error'; msg.textContent = 'Numéro de téléphone invalide (ex. 06 12 34 56 78 ou +32 470 12 34 56).'; return; }
+
+  const btn = document.getElementById('authSubmitBtn');
+  btn.disabled = true;
+
+  if(authMode === 'signup'){
+    const { data, error } = await sb.auth.signUp({
+      email, password,
+      options: { data: { business_name: businessName, ...(rawPhone ? { phone } : {}) } }
+    });
+    if(error){ msg.className='msg error'; msg.textContent = error.message; btn.disabled=false; return; }
+    if(!data.session){
+      document.getElementById('authFormWrap').style.display = 'none';
+      document.getElementById('authCheckMail').style.display = 'block';
+      document.getElementById('authCheckMailAddr').textContent = email;
+      btn.disabled=false;
+      return;
+    }
+    currentUser = data.user;
+    await ensureCreatorRow();
+  } else {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if(error){ msg.className='msg error'; msg.textContent = error.message; btn.disabled=false; return; }
+    currentUser = data.user;
+  }
+
+  btn.disabled = false;
+  renderNav();
+  goDashboard();
+}
+
+async function doLogout(){
+  await sb.auth.signOut();
+  currentUser = null;
+  creatorConfig = null;
+  renderNav();
+  goHome();
+}
+
+function slugify(str){
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-+|-+$)/g, '');
+}
+
+async function ensureCreatorRow(){
+  const { data: existing } = await sb.from('booking_creators').select('*').eq('id', currentUser.id).maybeSingle();
+  if(existing){ creatorConfig = existing; return; }
+
+  const businessName = currentUser.user_metadata?.business_name || currentUser.email.split('@')[0];
+  const baseSlug = slugify(businessName) || slugify(currentUser.email.split('@')[0]) || 'pro';
+
+  for(let attempt = 0; attempt < 4; attempt++){
+    const slug = attempt === 0 ? baseSlug : `${baseSlug}-${Math.random().toString(36).slice(2, 5)}`;
+    const { data: created, error } = await sb.from('booking_creators').insert({
+      id: currentUser.id,
+      slug,
+      business_name: businessName,
+    }).select().single();
+
+    if(!error){ creatorConfig = created; return; }
+    if(!(error.message || '').toLowerCase().includes('duplicate')){ console.error(error); return; }
+  }
+}
+
+function buildOnbDaysGrid(){
+  const grid = document.getElementById('onbDaysGrid');
+  if(grid.dataset.built) return;
+  grid.dataset.built = '1';
+  grid.innerHTML = '';
+  DOW_KEYS.forEach((key,i) => {
+    grid.insertAdjacentHTML('beforeend', `<label class="day-chip"><input type="checkbox" value="${key}"><span>${DOW_LABELS[i]}</span></label>`);
+  });
+}
+
+async function goOnboarding(){
+  showSection('s-onboarding');
+  buildOnbDaysGrid();
+  await loadCalendarConnections();
+  onbRenderCalendarStatus();
+
+  const resumeStep = parseInt(localStorage.getItem('iocus_onboarding_step') || '1', 10);
+  localStorage.removeItem('iocus_onboarding_step');
+  onbGoto(resumeStep);
+}
+
+function onbRenderCalendarStatus(){
+  ['google','microsoft'].forEach(p => {
+    const conn = activeConnections[p];
+    const cap = p.charAt(0).toUpperCase() + p.slice(1);
+    const statusEl = document.getElementById('onbCal' + cap + 'Status');
+    const box = document.getElementById('onbCal' + cap);
+    if(statusEl) statusEl.textContent = conn ? (conn.account_email || 'Connecté') : 'Non connecté';
+    if(box) box.classList.toggle('connected', !!conn);
+  });
+}
+
+function onbGoto(step){
+  document.querySelectorAll('.onb-step').forEach(s => s.style.display = 'none');
+  document.getElementById('onbStep' + step).style.display = 'block';
+  document.getElementById('onbStepLabel').textContent = `ÉTAPE ${step} SUR 3`;
+  document.getElementById('onbProgressBar').style.width = (step / 3 * 100) + '%';
+}
+
+function onbUpdateModeField(){
+  const mode = document.querySelector('input[name=onbMode]:checked').value;
+  const fld = document.getElementById('onbModeDetailFld');
+  const label = document.getElementById('onbModeDetailLabel');
+  const input = document.getElementById('onbModeDetail');
+  if(mode === 'in_person'){
+    fld.style.display = 'block'; label.textContent = 'Adresse'; input.placeholder = '12 rue Exemple, 75000 Paris';
+  } else if(mode === 'video'){
+    fld.style.display = 'block'; label.textContent = "Lien de visio (tu peux l'ajouter plus tard)"; input.placeholder = 'https://meet.google.com/...';
+  } else {
+    fld.style.display = 'none';
+  }
+}
+
+async function onbFinish(){
+  const days = Array.from(document.querySelectorAll('#onbDaysGrid input:checked')).map(cb => cb.value);
+  const start = document.getElementById('onbStartTime').value;
+  const end = document.getElementById('onbEndTime').value;
+  const duration = parseInt(document.getElementById('onbDuration').value, 10);
+  const mode = document.querySelector('input[name=onbMode]:checked').value;
+  const detail = document.getElementById('onbModeDetail').value.trim();
+
+  if(days.length === 0){ onbGoto(2); alert('Sélectionne au moins un jour travaillé.'); return; }
+  if(!start || !end || start >= end){ onbGoto(2); alert('Plage horaire invalide.'); return; }
+
+  const { data, error } = await sb.from('booking_creators').update({
+    days, start_time: start, end_time: end, duration_min: duration,
+    meeting_mode: mode, meeting_location: detail || null,
+    onboarded: true,
+  }).eq('id', currentUser.id).select().single();
+
+  if(error){
+    alert('Erreur : ' + error.message + (error.message.includes('column') ? '\n\nAs-tu bien exécuté le script SQL migration_onboarding.sql dans Supabase ?' : ''));
+    return;
+  }
+  creatorConfig = data;
+
+  document.querySelectorAll('.onb-step').forEach(s => s.style.display = 'none');
+  document.getElementById('onbStepDone').style.display = 'block';
+  document.getElementById('onbFinalLink').textContent = `${location.origin}/${creatorConfig.slug}`;
+}
+function onbCopyLink(){
+  navigator.clipboard.writeText(document.getElementById('onbFinalLink').textContent).then(()=>{
+    const b = event.target; const old = b.textContent; b.textContent='Copié !'; setTimeout(()=>b.textContent=old,1500);
+  });
+}
+
+async function goDashboard(){
+  await ensureCreatorRow();
+  if(!creatorConfig) return;
+  if(creatorConfig.onboarded === false){ goOnboarding(); return; }
+
+  showSection('s-dashboard');
+  buildDaysGrid();
+
+  document.getElementById('dashSub').textContent = `Connecté en tant que ${currentUser.email}`;
+  document.querySelectorAll('#daysGrid input[type=checkbox]').forEach(cb => cb.checked = creatorConfig.days.includes(cb.value));
+  document.getElementById('startTime').value = creatorConfig.start_time;
+  document.getElementById('endTime').value = creatorConfig.end_time;
+  document.getElementById('duration').value = String(creatorConfig.duration_min);
+  document.getElementById('businessName').value = creatorConfig.business_name || '';
+  document.getElementById('slugInput').value = creatorConfig.slug;
+  updatePublicLinkDisplay();
+  updateEvtTypeCard();
+  document.getElementById('icsFeedText').textContent = `${location.origin}${location.pathname.replace(/index\.html$/,'')}calendar_feed.php?token=${creatorConfig.feed_token || ''}`;
+  loadCalendarConnections();
+  showOAuthReturnMessage();
+  switchDashTab('overview');
+}
+
+async function loadOverview(){
+  renderOvGreeting();
+
+  const link = creatorConfig?.slug ? `${location.origin}/${creatorConfig.slug}` : '—';
+  document.getElementById('ovLinkText').textContent = link;
+
+  document.getElementById('statUpcoming').textContent = '…';
+  document.getElementById('statMonth').textContent = '…';
+  document.getElementById('statCalendars').textContent = '…';
+  document.getElementById('nextApptBox').innerHTML = '<div class="empty-hint"><span class="loader"></span></div>';
+
+  const todayISO = toISODate(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  const { data, error } = await sb.from('booking_appointments').select('*')
+    .eq('creator_id', currentUser.id).eq('status', 'confirmed')
+    .order('appt_date', {ascending:true}).order('appt_time', {ascending:true});
+
+  if(error){
+    document.getElementById('nextApptBox').innerHTML = `<div class="empty-hint">Erreur : ${error.message}</div>`;
+    return;
+  }
+
+  const upcoming = (data || []).filter(a => a.appt_date >= todayISO);
+  document.getElementById('statUpcoming').textContent = upcoming.length;
+
+  const now = new Date();
+  const thisMonthCount = (data || []).filter(a => {
+    const d = new Date(a.appt_date + 'T00:00:00');
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }).length;
+  document.getElementById('statMonth').textContent = thisMonthCount;
+
+  if(!Object.keys(activeConnections || {}).length) await loadCalendarConnections();
+  const connCount = Object.keys(activeConnections || {}).length;
+  document.getElementById('statCalendars').innerHTML = connCount
+    ? `${connCount}<small>${Object.keys(activeConnections).map(caldavProviderLabel).join(', ')}</small>`
+    : `0<small>Aucun agenda connecté</small>`;
+
+  const upcomingList = upcoming.slice(0, 4);
+  document.getElementById('nextApptBox').innerHTML = upcomingList.length
+    ? upcomingList.map(a => {
+        const initial = (a.client_name || '?').trim().charAt(0).toUpperCase();
+        const isToday = a.appt_date === todayISO;
+        return `
+        <button class="ov-appt-row" onclick="openApptFromOverview('${a.id}')">
+          <span class="ov-appt-avatar">${escapeHtml(initial)}</span>
+          <span class="ov-appt-info">
+            <span class="ov-appt-name">${escapeHtml(a.client_name)}</span>
+            <span class="ov-appt-when">${isToday ? "Aujourd'hui" : formatDateLabel(a.appt_date)} à ${a.appt_time}</span>
+          </span>
+          <span class="ov-appt-chip">Confirmé</span>
+        </button>`;
+      }).join('')
+    : `<div class="ov-empty">
+         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+         <p>Aucun rendez-vous à venir pour l'instant.</p>
+         <button class="ov-qa-btn" onclick="ovCopyLink()" style="margin:0 auto;">Copier mon lien pour en obtenir un</button>
+       </div>`;
+}
+
+function renderOvGreeting(){
+  const name = creatorConfig?.business_name || currentUser?.user_metadata?.business_name || currentUser?.email?.split('@')[0] || '';
+  document.getElementById('ovGreeting').textContent = name ? `Bonjour, ${name} 👋` : 'Bonjour 👋';
+  const label = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  document.getElementById('ovDate').textContent = label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+function ovCopyLink(){
+  const text = document.getElementById('ovLinkText').textContent;
+  if(!text || text === '—') return;
+  navigator.clipboard.writeText(text).then(()=>{
+    const box = document.getElementById('nextApptBox');
+    const btn = event.target.closest('button');
+    if(btn){ const old = btn.textContent; btn.textContent = 'Copié !'; setTimeout(()=>btn.textContent = old, 1500); }
+  });
+}
+
+function ovShareLink(){
+  const text = document.getElementById('ovLinkText').textContent;
+  if(!text || text === '—') return;
+  const shareData = {
+    title: 'Prends rendez-vous',
+    text: 'Réserve ton créneau directement en ligne :',
+    url: text
+  };
+  if(navigator.share){
+    navigator.share(shareData).catch(()=>{});
+  } else {
+    ovCopyLink();
+  }
+}
+
+function ovOpenPublicPage(){
+  const text = document.getElementById('ovLinkText').textContent;
+  if(!text || text === '—') return;
+  window.open(text, '_blank');
+}
+
+async function openApptFromOverview(id){
+  switchDashTab('appointments');
+  await loadAppointments();
+  selectAppt(id);
+}
+
+function contactPrefLabel(pref){
+  return {email:'Email', call:'Appel', sms:'SMS', no_preference:'Peu importe'}[pref] || '';
+}
+
+function showOAuthReturnMessage(){
+  const params = new URLSearchParams(location.search);
+  if(!params.has('calendar_status')) return;
+  const status = params.get('calendar_status');
+  const provider = params.get('provider');
+  const providerLabel = provider === 'google' ? 'Google Agenda' : provider === 'microsoft' ? 'Microsoft Outlook' : 'Le calendrier';
+  const box = document.getElementById('calGeneralMsg');
+  box.style.display = 'block';
+  if(status === 'connected'){
+    box.style.borderColor = 'var(--green)'; box.style.color = 'var(--green)';
+    box.textContent = `${providerLabel} connecté avec succès ✓`;
+  } else {
+    box.style.borderColor = 'var(--red)'; box.style.color = 'var(--red)';
+    box.textContent = `Échec de connexion à ${providerLabel} : ${params.get('detail') || 'erreur inconnue'}`;
+  }
+  history.replaceState({}, '', location.pathname);
+}
+
+function copyIcsFeed(){
+  navigator.clipboard.writeText(document.getElementById('icsFeedText').textContent).then(()=>{
+    const b = event.target; const old = b.textContent; b.textContent='Copié !'; setTimeout(()=>b.textContent=old,1500);
+  });
+}
+
+function buildDaysGrid(){
+  const grid = document.getElementById('daysGrid');
+  if(grid.dataset.built) return;
+  grid.dataset.built = '1';
+  grid.innerHTML = '';
+  DOW_KEYS.forEach((key,i) => {
+    grid.insertAdjacentHTML('beforeend', `<label class="day-chip"><input type="checkbox" value="${key}"><span>${DOW_LABELS[i]}</span></label>`);
+  });
+}
+
+function switchDashTab(name){
+  document.querySelectorAll('.dash-tabs button').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+  document.querySelectorAll('.dash-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('pane-' + name).classList.add('active');
+  if(name === 'appointments') loadAppointments();
+  if(name === 'overview') loadOverview();
+}
+
+async function saveAvailability(){
+  const days = Array.from(document.querySelectorAll('#daysGrid input:checked')).map(cb => cb.value);
+  const start = document.getElementById('startTime').value;
+  const end = document.getElementById('endTime').value;
+  const duration = parseInt(document.getElementById('duration').value, 10);
+  const businessName = document.getElementById('businessName').value.trim();
+  const msg = document.getElementById('availMsg');
+
+  if(days.length === 0){ msg.className='msg error'; msg.textContent='Sélectionne au moins un jour.'; return; }
+  if(!start || !end || start >= end){ msg.className='msg error'; msg.textContent='Plage horaire invalide.'; return; }
+
+  const { error } = await sb.from('booking_creators').update({
+    days, start_time:start, end_time:end, duration_min:duration, business_name:businessName || currentUser.email.split('@')[0]
+  }).eq('id', currentUser.id);
+
+  if(error){ msg.className='msg error'; msg.textContent = error.message; return; }
+  creatorConfig = { ...creatorConfig, days, start_time:start, end_time:end, duration_min:duration, business_name:businessName };
+  msg.className='msg ok'; msg.textContent = 'Enregistré ✓';
+  updateEvtTypeCard();
+}
+
+function formatDurationLabel(min){
+  if(min < 60) return `${min} min`;
+  const h = Math.floor(min/60), m = min%60;
+  return m === 0 ? `${h} heure${h>1?'s':''}` : `${h}h${String(m).padStart(2,'0')}`;
+}
+
+function updateEvtTypeCard(){
+  const t = document.getElementById('evtTypeTitle');
+  const m = document.getElementById('evtTypeMeta');
+  if(!t || !creatorConfig) return;
+  t.textContent = `Rendez-vous avec ${creatorConfig.business_name || currentUser.email.split('@')[0]}`;
+  m.textContent = `${formatDurationLabel(creatorConfig.duration_min)} · Coup de fil · Entretien individuel`;
+}
+
+let activeConnections = {};
+
+async function loadCalendarConnections(){
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'get_connections', creator_id: currentUser.id })
+  }).then(r=>r.json()).catch(()=>({success:false, connections:[]}));
+
+  activeConnections = {};
+  (res.connections || []).forEach(c => activeConnections[c.provider] = c);
+  renderCalendarConnections();
+}
+
+function renderCalendarConnections(){
+  ['google','microsoft'].forEach(p => {
+    const box = document.getElementById('cal' + p.charAt(0).toUpperCase() + p.slice(1));
+    const conn = activeConnections[p];
+    box.classList.toggle('connected', !!conn);
+    box.querySelector('.cp-status').textContent = conn ? (conn.account_email || 'Connecté') : 'Non connecté';
+    const btn = box.querySelector('.cp-toggle-btn');
+    btn.textContent = conn ? 'Déconnecter' : 'Connecter';
+    btn.onclick = conn ? () => disconnectCalendar(p) : () => connectCalendar(p);
+  });
+
+  const others = Object.keys(activeConnections).filter(p => !['google','microsoft'].includes(p));
+  const otherBox = document.getElementById('calOther');
+  otherBox.classList.toggle('connected', others.length > 0);
+  otherBox.querySelector('.cp-status').textContent = others.length ? `${others.length} connecté(s)` : 'Non connecté';
+
+  const listWrap = document.getElementById('caldavConnectedList');
+  listWrap.innerHTML = others.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);font-size:12px;">
+      <span>${caldavProviderLabel(p)} · ${escapeHtml(activeConnections[p].account_email || '')}</span>
+      <button class="btn-danger" onclick="disconnectCalendar('${p}')">Déconnecter</button>
+    </div>`).join('');
+}
+
+function caldavProviderLabel(p){
+  return { icloud:'Apple iCloud', yahoo:'Yahoo Calendar', nextcloud:'Nextcloud / CalDAV' }[p] || p;
+}
+
+function connectCalendar(provider, fromOnboarding){
+  if(fromOnboarding) localStorage.setItem('iocus_onboarding_step', '1');
+  window.location.href = `${CALENDAR_OAUTH_URL}?action=start&provider=${provider}&creator_id=${encodeURIComponent(currentUser.id)}`;
+}
+
+async function disconnectCalendar(provider){
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'disconnect_calendar', creator_id: currentUser.id, provider })
+  }).then(r=>r.json()).catch(()=>({success:false}));
+  if(!res.success){ alert('Erreur lors de la déconnexion.'); return; }
+  delete activeConnections[provider];
+  renderCalendarConnections();
+}
+
+function openCaldavModal(){
+  document.getElementById('caldavMsg').textContent = '';
+  document.getElementById('caldavUsername').value = '';
+  document.getElementById('caldavPassword').value = '';
+  document.getElementById('caldavServerUrl').value = '';
+  onCaldavProviderChange();
+  openOverlay('overlayCaldav');
+}
+
+function onCaldavProviderChange(){
+  const p = document.getElementById('caldavProvider').value;
+  const urlFld = document.getElementById('caldavUrlFld');
+  const urlInput = document.getElementById('caldavServerUrl');
+  urlFld.style.display = (p === 'nextcloud') ? 'block' : 'none';
+  urlInput.placeholder = 'https://mon-serveur.fr/remote.php/dav';
+  const hints = {
+    icloud: 'Génère un "mot de passe spécifique à l\'app" sur appleid.apple.com → Sécurité. N\'utilise jamais ton mot de passe Apple principal.',
+    yahoo: 'Utilise un mot de passe d\'application généré depuis Compte Yahoo → Sécurité.',
+    nextcloud: 'Renseigne l\'URL CalDAV de ton serveur (ex : https://cloud.exemple.fr/remote.php/dav).',
+  };
+  document.getElementById('caldavHint').textContent = hints[p] || '';
+}
+
+async function submitCaldav(){
+  const provider = document.getElementById('caldavProvider').value;
+  const username = document.getElementById('caldavUsername').value.trim();
+  const password = document.getElementById('caldavPassword').value;
+  const serverUrl = document.getElementById('caldavServerUrl').value.trim();
+  const msg = document.getElementById('caldavMsg');
+
+  if(!username || !password){ msg.textContent = 'Merci de remplir tous les champs.'; return; }
+  if(provider === 'nextcloud' && !serverUrl){ msg.textContent = 'URL du serveur requise.'; return; }
+
+  const btn = document.getElementById('caldavConnectBtn');
+  btn.disabled = true; msg.textContent = '';
+
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'connect_caldav', creator_id: currentUser.id, provider, username, password, server_url: serverUrl })
+  }).then(r=>r.json()).catch(()=>({success:false, error:'Connexion au serveur impossible'}));
+
+  btn.disabled = false;
+  if(!res.success){ msg.textContent = res.error || 'Erreur de connexion.'; return; }
+
+  closeOverlay('overlayCaldav');
+  loadCalendarConnections();
+}
+
+function updatePublicLinkDisplay(){
+  const link = `${location.origin}/${creatorConfig.slug}`;
+  document.getElementById('publicLinkText').textContent = link;
+}
+
+async function saveSlug(){
+  const newSlug = document.getElementById('slugInput').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');
+  const msg = document.getElementById('slugMsg');
+  if(!newSlug){ msg.className='msg error'; msg.textContent='Identifiant invalide.'; return; }
+
+  const { error } = await sb.from('booking_creators').update({ slug:newSlug }).eq('id', currentUser.id);
+  if(error){
+    msg.className='msg error';
+    msg.textContent = error.message.includes('duplicate') ? 'Cet identifiant est déjà pris.' : error.message;
+    return;
+  }
+  creatorConfig.slug = newSlug;
+  document.getElementById('slugInput').value = newSlug;
+  updatePublicLinkDisplay();
+  msg.className='msg ok'; msg.textContent = 'Lien mis à jour ✓';
+}
+
+function copyPublicLink(){
+  navigator.clipboard.writeText(document.getElementById('publicLinkText').textContent).then(()=>{
+    const b = event.target; const old = b.textContent; b.textContent='Copié !'; setTimeout(()=>b.textContent=old,1500);
+  });
+}
+
+let apptCache = [];
+let selectedApptId = null;
+
+async function loadAppointments(){
+  const wrap = document.getElementById('apptListWrap');
+  wrap.innerHTML = '<div class="empty-hint">Chargement…</div>';
+  document.getElementById('apptDetailPane').innerHTML = '<div class="appt-detail-empty">Sélectionne un rendez-vous pour voir le détail.</div>';
+  selectedApptId = null;
+
+  const { data, error } = await sb.from('booking_appointments').select('*').eq('creator_id', currentUser.id).order('appt_date', {ascending:false}).order('appt_time', {ascending:false});
+
+  if(error){ wrap.innerHTML = `<div class="empty-hint">Erreur : ${error.message}</div>`; return; }
+  apptCache = data || [];
+  if(apptCache.length === 0){ wrap.innerHTML = '<div class="empty-hint">Aucun rendez-vous pour le moment.</div>'; return; }
+
+  const todayIso = toISODate(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  const groups = {};
+  apptCache.forEach(a => {
+    let label;
+    if(a.appt_date === todayIso) label = "Aujourd'hui";
+    else if(a.appt_date > todayIso) label = 'À venir';
+    else label = 'Passés';
+    (groups[label] = groups[label] || []).push(a);
+  });
+
+  const order = ["Aujourd'hui", 'À venir', 'Passés'];
+  let html = '';
+  order.forEach(label => {
+    if(!groups[label]) return;
+    html += `<div class="appt-group-label">${label}</div>`;
+    groups[label].forEach(a => {
+      html += `
+      <button class="appt-list-item" id="appt-item-${a.id}" onclick="selectAppt('${a.id}')">
+        <div class="ai-time">${formatDateLabel(a.appt_date)} · ${a.appt_time}</div>
+        <div class="ai-title">${escapeHtml(a.client_name)}</div>
+        <div class="ai-sub">${statusLabel(a.status)}</div>
+      </button>`;
+    });
+  });
+  wrap.innerHTML = html;
+}
+
+function statusLabel(status){
+  const labels = { confirmed:'Confirmé', cancelled_by_client:'Annulé par le client', cancelled_by_creator:'Annulé par toi' };
+  return labels[status] || status;
+}
+
+function selectAppt(id){
+  selectedApptId = id;
+  document.querySelectorAll('.appt-list-item').forEach(el => el.classList.remove('active'));
+  const item = document.getElementById('appt-item-' + id);
+  if(item) item.classList.add('active');
+
+  const a = apptCache.find(x => x.id === id);
+  if(!a) return;
+
+  const pane = document.getElementById('apptDetailPane');
+  const initial = (a.client_name || '?').trim().charAt(0).toUpperCase();
+
+  pane.innerHTML = `
+    <div class="appt-d-eyebrow">${statusLabel(a.status)}</div>
+    <div class="appt-d-title">Rendez-vous avec ${escapeHtml(a.client_name)}</div>
+    <div class="appt-d-when">${formatDateLabel(a.appt_date)} · ${a.appt_time}</div>
+    <div class="appt-d-actions">
+      ${a.status === 'confirmed' ? `<button class="btn-danger" onclick="openCreatorCancel('${a.id}')">Annuler le rendez-vous</button>` : ''}
+    </div>
+
+    <div class="appt-d-section">
+      <h4>Invité</h4>
+      <div class="appt-d-guest"><span class="appt-d-avatar">${escapeHtml(initial)}</span>${escapeHtml(a.client_name)}</div>
+      <div class="appt-d-line">${escapeHtml(a.client_email)}</div>
+      ${a.client_phone ? `<div class="appt-d-line">${escapeHtml(a.client_phone)}</div>` : ''}
+      ${a.contact_pref ? `<div class="appt-d-line">Préfère être contacté(e) : ${contactPrefLabel(a.contact_pref)}</div>` : ''}
+    </div>
+
+    ${a.reason ? `
+    <div class="appt-d-section">
+      <h4>Motif du rendez-vous</h4>
+      <div style="font-size:13px;">${escapeHtml(a.reason)}</div>
+    </div>` : ''}
+
+    <div class="appt-d-section">
+      <h4>Chronologie</h4>
+      <div class="appt-d-timeline-item">Rendez-vous réservé<small>${a.created_at ? new Date(a.created_at).toLocaleString('fr-FR') : ''}</small></div>
+      <div class="appt-d-timeline-item">Le rendez-vous a lieu<small>${formatDateLabel(a.appt_date)} à ${a.appt_time}</small></div>
+    </div>
+  `;
+}
+
+let pendingCancelApptId = null;
+function openCreatorCancel(id){
+  pendingCancelApptId = id;
+  document.getElementById('creatorCancelReason').value = '';
+  openOverlay('overlayCreatorCancel');
+}
+
+async function doCreatorCancel(){
+  const reason = document.getElementById('creatorCancelReason').value.trim();
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'creator_cancel', appointment_id: pendingCancelApptId, creator_id: currentUser.id, reason })
+  }).then(r=>r.json()).catch(()=>({success:false, error:'Connexion au serveur impossible'}));
+
+  closeOverlay('overlayCreatorCancel');
+  if(!res.success){ alert(res.error || 'Erreur lors de l\'annulation.'); return; }
+  loadAppointments();
+}
+
+function formatDateLabel(iso){
+  const d = new Date(iso + 'T00:00:00');
+  const label = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s??''; return d.innerHTML; }
+
+let publicConfig = null;
+let selectedDate = null, selectedTime = null;
+let calViewYear, calViewMonth;
+const MAX_DAYS_AHEAD = 90;
+
+async function loadPublicBooking(slug){
+  document.getElementById('bookingLoading').style.display = 'flex';
+  document.getElementById('bookingContent').style.display = 'none';
+  document.getElementById('bookingNotFound').style.display = 'none';
+
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'get_config', slug })
+  }).then(r=>r.json()).catch(()=>({success:false}));
+
+  document.getElementById('bookingLoading').style.display = 'none';
+
+  if(!res.success){ document.getElementById('bookingNotFound').style.display = 'block'; return; }
+
+  publicConfig = res.config;
+  document.getElementById('bookingContent').style.display = 'block';
+  document.getElementById('bookingTitle').textContent = `Prendre rendez-vous avec ${publicConfig.business_name}`;
+  document.getElementById('calInfoName').textContent = publicConfig.business_name;
+  document.getElementById('calInfoTitle').textContent = `Rendez-vous`;
+  document.getElementById('calInfoDuration').textContent = formatDurationLabel(publicConfig.duration_min);
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.getElementById('calTzLabel').textContent = tz;
+  }catch(e){}
+
+  const today = new Date();
+  calViewYear = today.getFullYear();
+  calViewMonth = today.getMonth();
+  document.getElementById('calSlotsCol').style.display = 'none';
+  document.getElementById('calBodyGrid').classList.remove('has-slots');
+  renderCalMonth();
+}
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function toISODate(y,m,d){ return `${y}-${pad(m+1)}-${pad(d)}`; }
+
+function isDayAvailable(d){
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(d < today) return false;
+  const maxDate = new Date(today); maxDate.setDate(maxDate.getDate()+MAX_DAYS_AHEAD);
+  if(d > maxDate) return false;
+  const dowKey = DOW_KEYS[(d.getDay()+6)%7];
+  return publicConfig.days.includes(dowKey);
+}
+
+function calShiftMonth(delta){
+  const today = new Date();
+  const isCurrentMonth = calViewYear === today.getFullYear() && calViewMonth === today.getMonth();
+  if(delta < 0 && isCurrentMonth) return;
+  calViewMonth += delta;
+  if(calViewMonth < 0){ calViewMonth = 11; calViewYear--; }
+  if(calViewMonth > 11){ calViewMonth = 0; calViewYear++; }
+  document.getElementById('calSlotsCol').style.display = 'none';
+  document.getElementById('calBodyGrid').classList.remove('has-slots');
+  renderCalMonth();
+}
+
+function renderCalMonth(){
+  document.getElementById('calMonthLabel').textContent = `${MONTH_NAMES[calViewMonth].toLowerCase()} ${calViewYear}`;
+  const today = new Date();
+  const isCurrentMonth = calViewYear === today.getFullYear() && calViewMonth === today.getMonth();
+  document.getElementById('calPrevBtn').disabled = isCurrentMonth;
+  const grid = document.getElementById('calDaysGrid');
+  const firstOfMonth = new Date(calViewYear, calViewMonth, 1);
+  const startOffset = (firstOfMonth.getDay()+6)%7;
+  const daysInMonth = new Date(calViewYear, calViewMonth+1, 0).getDate();
+
+  let html = '';
+  for(let i=0;i<startOffset;i++) html += '<span></span>';
+  for(let day=1; day<=daysInMonth; day++){
+    const d = new Date(calViewYear, calViewMonth, day);
+    const iso = toISODate(calViewYear, calViewMonth, day);
+    const avail = isDayAvailable(d);
+    const selected = iso === selectedDate;
+    const isToday = d.toDateString() === today.toDateString();
+    html += `<button class="cal-day-btn${avail?' has-slots':' disabled'}${selected?' selected':''}${isToday?' today':''}" ${avail?`onclick="selectCalDay('${iso}')"`:''}>${day}</button>`;
+  }
+  grid.innerHTML = html;
+}
+
+async function selectCalDay(iso){
+  selectedDate = iso; selectedTime = null;
+  renderCalMonth();
+  document.getElementById('calBodyGrid').classList.add('has-slots');
+  const col = document.getElementById('calSlotsCol');
+  col.style.display = 'block';
+  document.getElementById('calSlotsDate').textContent = formatDateLabel(iso);
+  const countEl = document.getElementById('calSlotsCount');
+  const list = document.getElementById('calSlotsList');
+  countEl.textContent = '';
+  list.innerHTML = '<div class="slots-empty"><span class="loader"></span></div>';
+
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'get_booked_slots', creator_id: publicConfig.id, date: iso })
+  }).then(r=>r.json()).catch(()=>({success:false, booked:[]}));
+
+  const bookedSet = new Set(res.booked || []);
+  const [sh,sm] = publicConfig.start_time.split(':').map(Number);
+  const [eh,em] = publicConfig.end_time.split(':').map(Number);
+  const startMin = sh*60+sm, endMin = eh*60+em, dur = publicConfig.duration_min;
+
+  const slots = [];
+  for(let t=startMin; t+dur<=endMin; t+=dur){
+    const label = `${pad(Math.floor(t/60))}:${pad(t%60)}`;
+    if(!bookedSet.has(label)) slots.push(label);
+  }
+
+  if(slots.length === 0){ countEl.textContent = ''; list.innerHTML = '<div class="slots-empty">Complet ce jour-là. Essaie une autre date.</div>'; return; }
+  countEl.textContent = `${slots.length} créneau${slots.length>1?'x':''} disponible${slots.length>1?'s':''}`;
+  list.innerHTML = slots.map(s => `<button class="slot-btn" onclick="selectSlot('${iso}','${s}')">${s}</button>`).join('');
+}
+
+function selectSlot(iso, time){
+  selectedDate = iso; selectedTime = time;
+  document.querySelectorAll('#calSlotsList .slot-btn').forEach(b => {
+    b.classList.toggle('selected', b.textContent.trim() === time);
+  });
+  document.getElementById('bookModalTitle').textContent = `${formatDateLabel(iso)} à ${time}`;
+  document.getElementById('clientName').value = '';
+  document.getElementById('clientEmail').value = '';
+  document.getElementById('clientPhone').value = '';
+  document.getElementById('clientContactPref').value = 'email';
+  document.getElementById('clientReason').value = '';
+  document.getElementById('bookFormMsg').textContent = '';
+  openOverlay('overlayBook');
+}
+
+async function confirmBooking(){
+  const name = document.getElementById('clientName').value.trim();
+  const email = document.getElementById('clientEmail').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const contactPref = document.getElementById('clientContactPref').value;
+  const reason = document.getElementById('clientReason').value.trim();
+  const msg = document.getElementById('bookFormMsg');
+
+  if(!name || !email || !phone){ msg.textContent = 'Merci de renseigner ton nom, ton email et ton téléphone.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent = 'Adresse email invalide.'; return; }
+
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled = true; msg.textContent = '';
+
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      action:'create_booking', creator_id: publicConfig.id, date: selectedDate, time: selectedTime,
+      client_name:name, client_email:email, client_phone:phone, contact_pref: contactPref, reason, site_url: location.origin
+    })
+  }).then(r=>r.json()).catch(()=>({success:false, error:'Connexion au serveur impossible'}));
+
+  btn.disabled = false;
+
+  if(!res.success){ msg.textContent = res.error || 'Une erreur est survenue.'; return; }
+
+  closeOverlay('overlayBook');
+  document.getElementById('successDetail').textContent = `Rendez-vous le ${formatDateLabel(selectedDate)} à ${selectedTime}. Un email de confirmation a été envoyé à ${email}.`;
+  openOverlay('overlaySuccess');
+
+  const bookedDate = selectedDate;
+  selectCalDay(bookedDate);
+}
+
+async function loadCancelPage(token){
+  const box = document.getElementById('cancelBox');
+  box.innerHTML = `
+    <h3 style="font-size:16px;margin-bottom:12px;">Annuler ce rendez-vous ?</h3>
+    <p>Cette action est définitive. Le prestataire sera notifié par email.</p>
+    <button class="btn-lime full" id="cancelConfirmBtn" onclick="doClientCancel('${token}')">Confirmer l'annulation</button>
+    <div class="msg error" id="cancelMsg" style="margin-top:14px;"></div>
+  `;
+}
+
+async function doClientCancel(token){
+  const btn = document.getElementById('cancelConfirmBtn');
+  const msg = document.getElementById('cancelMsg');
+  btn.disabled = true;
+
+  const res = await fetch(BOOKING_API_URL, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ action:'client_cancel', cancel_token: token })
+  }).then(r=>r.json()).catch(()=>({success:false, error:'Connexion au serveur impossible'}));
+
+  if(!res.success){ msg.textContent = res.error || 'Erreur lors de l\'annulation.'; btn.disabled=false; return; }
+
+  document.getElementById('cancelBox').innerHTML = `
+    <div class="success-icon" style="margin:0 auto 18px;">✓</div>
+    <h3 style="font-size:16px;margin-bottom:12px;">Rendez-vous annulé</h3>
+    <p>Ton rendez-vous du ${res.date_label} à ${res.time} avec ${escapeHtml(res.business_name)} a bien été annulé.</p>
+  `;
+}
+
+function openOverlay(id){ document.getElementById(id).classList.add('show'); }
+function closeOverlay(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.overlay').forEach(ov => ov.addEventListener('click', e => { if(e.target === ov) closeOverlay(ov.id); }));
+
+const COOKIE_CONSENT_KEY = 'iocus_cookie_consent';
+
+function checkCookieConsent(){
+  const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+  if(consent !== 'accepted' && consent !== 'refused'){
+    document.getElementById('cookieBanner').classList.add('show');
+  }
+}
+
+function openCookieSettings(){
+  document.getElementById('cookieBanner').classList.add('show');
+}
+
+function acceptCookies(){
+  localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+  try{
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted',
+      'analytics_storage': 'granted'
+    });
+  }catch(e){}
+  document.getElementById('cookieBanner').classList.remove('show');
+}
+
+function refuseCookies(){
+  localStorage.setItem(COOKIE_CONSENT_KEY, 'refused');
+  try{
+    gtag('consent', 'update', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied'
+    });
+  }catch(e){}
+  document.getElementById('cookieBanner').classList.remove('show');
+}
+
+function adsConsentGiven(){
+  return localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted';
+}
+
+let deferredInstallPrompt = null;
+const INSTALL_DISMISSED_KEY = 'iocus_install_dismissed';
+
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS(){
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+function isAndroid(){
+  return /android/i.test(navigator.userAgent);
+}
+function canOfferInstall(){
+  if(isStandalone()) return false;
+
+  return true;
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  renderNav();
+  maybeShowInstallBanner();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+  renderNav();
+});
+
+function setInstallDismissed(){
+  try{ localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); }catch(e){}
+  try{ document.cookie = INSTALL_DISMISSED_KEY + '=1; max-age=' + (60*60*24*365) + '; path=/'; }catch(e){}
+}
+function isInstallDismissed(){
+  try{ if(localStorage.getItem(INSTALL_DISMISSED_KEY) === '1') return true; }catch(e){}
+  try{ if(document.cookie.split('; ').some(c => c === INSTALL_DISMISSED_KEY + '=1')) return true; }catch(e){}
+  return false;
+}
+function maybeShowInstallBanner(){
+  const banner = document.getElementById('installBanner');
+  if(!banner) return;
+  if(canOfferInstall() && !isInstallDismissed()){
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+async function triggerInstall(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if(outcome === 'accepted'){
+      setInstallDismissed();
+    }
+    deferredInstallPrompt = null;
+    renderNav();
+    document.getElementById('installBanner').classList.remove('show');
+    return;
+  }
+  if(isIOS()){
+    showIosInstallInstructions();
+    return;
+  }
+  showGenericInstallInstructions();
+}
+
+function showGenericInstallInstructions(){
+  const body = document.getElementById('genericModalBody');
+  document.getElementById('genericModalTitle').textContent = "Installer l'application";
+  const steps = isAndroid() ? `
+      <li><strong>1.</strong> Appuie sur le menu <strong>⋮</strong> en haut à droite de ton navigateur.</li>
+      <li><strong>2.</strong> Choisis <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</li>
+      <li><strong>3.</strong> Confirme l'installation.</li>` : `
+      <li><strong>1.</strong> Clique sur l'icône d'installation <strong>⊕</strong> dans la barre d'adresse, ou ouvre le menu <strong>⋮</strong> de ton navigateur.</li>
+      <li><strong>2.</strong> Choisis <strong>« Installer IOCUS »</strong>.</li>
+      <li><strong>3.</strong> L'application s'ouvre alors dans sa propre fenêtre, comme un logiciel installé.</li>`;
+  body.innerHTML = `
+    <p>Selon ton navigateur, voici comment installer l'application :</p>
+    <ol class="install-modal-steps">${steps}</ol>
+    <p style="margin-top:14px;color:var(--muted);font-size:12px;">Si l'option n'apparaît pas, ton navigateur (ex : Firefox desktop, ou navigation privée) ne propose peut-être pas encore cette fonctionnalité. Essaie avec Chrome, Edge ou Safari en navigation normale.</p>
+  `;
+  openOverlay('overlayGeneric');
+}
+
+function showIosInstallInstructions(){
+  const body = document.getElementById('genericModalBody');
+  document.getElementById('genericModalTitle').textContent = "Installer l'application";
+  body.innerHTML = `
+    <p>Sur iPhone/iPad, l'installation se fait via Safari :</p>
+    <ol class="install-modal-steps">
+      <li><strong>1.</strong> Ouvre ce site dans <strong>Safari</strong> (pas un autre navigateur).</li>
+      <li><strong>2.</strong> Appuie sur l'icône de partage <strong>⬆️</strong> en bas de l'écran.</li>
+      <li><strong>3.</strong> Choisis <strong>« Sur l'écran d'accueil »</strong>.</li>
+      <li><strong>4.</strong> Confirme en appuyant sur <strong>« Ajouter »</strong>.</li>
+    </ol>
+    <p style="margin-top:14px;color:var(--muted);font-size:12px;">L'application s'ouvrira ensuite en plein écran depuis ton écran d'accueil, comme une app native.</p>
+  `;
+  openOverlay('overlayGeneric');
+}
+
+function dismissInstallBanner(){
+  setInstallDismissed();
+  document.getElementById('installBanner').classList.remove('show');
+}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+
+route();
+window.addEventListener('popstate', route);
+checkCookieConsent();
+maybeShowInstallBanner();
+</script>
+
+</body>
+</html>
